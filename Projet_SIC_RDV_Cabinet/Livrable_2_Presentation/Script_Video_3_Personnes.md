@@ -1,60 +1,79 @@
-# Script de Présentation Vidéo (Recorded Video) — 3 Personnes / 3 Parties
+# Script Vidéo Simple & Rapide — 3 Personnes (1 min 30 – 2 min chacun)
 
-> Durée totale cible : 5 min 30 sec (respecte strictement la limite « 5 à 6 minutes max » du cahier des charges, avec 6 slides).
-> Outils visibles à l'écran : Presentation_SIC_RDV_Cabinet.pdf (Slides), Bonita Studio + Bonita User Application (Portal), et votre tableau Trello / Jira.
-
----
-
-## PARTIE 1 — AITYOUNES Abdelmalek : Contexte, Cadrage SI & Critique « As-Is » (0:00 → 1:50)
-
-### [SLIDE 1 — 0:00 à 0:45] Introduction & Problématique terrain
-> Action écran : Afficher la Slide 1. Ton naturel et posé.
-
-Bonjour à toutes et à tous, bonjour Madame Mahdaoui. Nous sommes le trinôme du groupe 2 composé d'Abdelmalek, Mohamed Ilies et Yacine Red, et nous allons vous présenter notre mini-projet SIC portant sur la cartographie As-Is / To-Be en BPMN 2.0 et l'implémentation sous Bonita BPMS d'un système de gestion des rendez-vous médicaux, appliqué au Cabinet Médical El-Amel (deux médecins et une secrétaire).
-
-Pourquoi ce thème ? Parce que dans beaucoup de cabinets de proximité, la prise de rendez-vous repose encore sur le téléphone et un cahier papier. Entre 8h et 10h, le standard est saturé, une note provisoire sur post-it crée du bruit informationnel et des doublons, et environ 20 % des créneaux sont perdus par des absences non prévenues.
-
-### [SLIDE 2 — 0:45 à 1:50] Méthode du cours, Critique « As-Is » & Découpage
-> Action écran : Passer à la Slide 2. Pointer le schéma As-Is puis la grille Token/Arity.
-
-En suivant la méthode du cours, nous avons distingué le Système d'Information réel du Système Informatique, puis posé le découpage systémique du cabinet : Système Opérant (secrétaire et médecins), Système de Pilotage (règles et indicateurs SIAD) et SI reliant Front Office et Back Office dans une logique horizontale.
-
-À gauche, notre cartographie « As-Is » modélisée sous Bizagi Modeler met en lumière l'absence de boucle de rappel J-1, l'absence de liste d'attente structurée et le travail en silos.
-
-Avant de passer au « To-Be », nous avons délimité le périmètre avec SIPOC et IGOE — tolérance de retard de 15 minutes, seuil de 3 absences, délai de 12 heures à J-1 — puis appliqué l'analyse des jetons et l'analyse d'arité. Les ruptures de multiplicité 1:Many nous ont conduits à structurer le système en exactement trois processus cibles, respectant la contrainte du sujet. Je passe la parole à Mohamed Ilies.
+> Durée totale : ~5 min (respecte la limite 5 à 6 min max).
+> Astuce : lisez calmement (1 phrase = 1 idée) pendant le défilement des slides.
 
 ---
 
-## PARTIE 2 — CHARANE Mohamed Ilies : Cartographie « To-Be » en BPMN 2.0 (1:50 → 3:40)
+## PARTIE 1 — AITYOUNES Abdelmalek (0:00 → 1:40 · ~1 min 40)
 
-### [SLIDE 3 — 1:50 à 2:55] Processus Cibles P1 & P2
-> Action écran : Passer à la Slide 3. Suivre du curseur les deux schémas de gauche à droite.
+### [SLIDE 1 — ~30 sec] Intro & Problème terrain
+> Écran : Slide 1
 
-Merci Abdelmalek. Voici nos deux premiers processus cibles modélisés en BPMN 2.0. Le Processus 1 gère la prise et la confirmation de rendez-vous. À réception de la demande, une Business Rule Task vérifie la disponibilité dans le BDM, le caractère urgent et le statut du patient. Dans le cas nominal, le créneau est réservé et confirmé. S'il est complet, le patient rejoint une liste d'attente FIFO. En revanche, en cas d'urgence ou de patient bloqué après trois absences, la décision devient non programmable : le flux bascule vers la secrétaire qui tranche humainement (insertion sur plage tampon ou réorientation).
+Bonjour Madame Mahdaoui, bonjour à tous. Nous sommes le trinôme du groupe 2 : Abdelmalek, Mohamed Ilies et Yacine Red.
 
-À droite, le Processus 2 démarre par un Timer Start Event chaque veille à 9h00, envoie un rappel, puis attend la réponse sur une Event-Based Gateway à trois branches exclusives : confirmation ; annulation ou report libérant aussitôt la place pour le premier patient en liste d'attente ; ou expiration du délai de 12 heures déclenchant une relance téléphonique par la secrétaire.
+Nous présentons notre mini-projet SIC sur la gestion des rendez-vous médicaux, appliqué au Cabinet Médical « El-Amel » (2 médecins et 1 secrétaire).
 
-### [SLIDE 4 — 2:55 à 3:40] Processus Cible P3 (Accueil Jour J, Consultation & SIAD)
-> Action écran : Passer à la Slide 4. Montrer les trois lanes dans Bonita / BPMN.
+Aujourd'hui, tout se fait par téléphone et registre papier. Résultat : standard bloqué le matin, erreurs et doublons sur post-it — ce qu'on appelle du bruit dans le cours — et environ 20 % de créneaux perdus quand un patient ne vient pas sans prévenir.
 
-Enfin, le Processus 3 orchestre la journée de consultation dans une logique horizontale. À l'accueil, la secrétaire vérifie l'arrivée du patient sous 15 minutes. S'il est absent, le système enregistre le No-Show, met à jour son compteur et clôture via un Terminate End Event. S'il est présent, le médecin consulte, saisit sa synthèse et peut pré-planifier un contrôle (rappelant P1). Enfin, une passerelle parallèle AND exécute simultanément l'envoi du récapitulatif patient et la mise à jour des indicateurs vers le SIAD. Je laisse la parole à Yacine Red pour la démonstration dans Bonita et Trello.
+### [SLIDE 2 — ~1 min 10] Méthode du cours, As-Is & Découpage
+> Écran : Slide 2 (pointer le schéma As-Is puis le bloc Token/Arity)
+
+Avec la méthode du cours, nous avons séparé le Système Opérant (secrétaire, médecins), le Système de Pilotage (règles et indicateurs) et le Système d'Information pour passer à une logique horizontale Front Office / Back Office.
+
+Le modèle As-Is sous Bizagi montre deux gros défauts : aucun rappel à J-1 et aucune liste d'attente.
+
+Nous avons donc posé nos règles via SIPOC et IGOE : tolérance de 15 minutes de retard, blocage au bout de 3 absences et délai de 12h la veille. Ensuite, l'analyse Token et Arity nous a permis de découper proprement en 3 processus cibles : la demande, le rappel J-1 et la consultation jour J.
+
+Je passe la parole à Mohamed Ilies.
 
 ---
 
-## PARTIE 3 — SADEDDINE Yacine Red : Démo Bonita Studio/Portal & Suivi Trello (3:40 → 5:30)
+## PARTIE 2 — CHARANE Mohamed Ilies (1:40 → 3:20 · ~1 min 40)
 
-### [SLIDE 5 — 3:40 à 4:10] Les étapes de mise en œuvre dans Bonita Studio
-> Action écran : Passer à la Slide 5.
+### [SLIDE 3 — ~55 sec] Processus Cibles P1 & P2
+> Écran : Slide 3 (suivre P1 à gauche, puis P2 à droite)
 
-Merci Mohamed Ilies. Pour rendre ces modèles BPMN exécutables et les tester, nous avons utilisé Bonita Studio et Bonita User Application en suivant les quatre étapes du cours : importation des diagrammes BPMN 2.0, création et déploiement du Business Data Model DemandeRDV, mappage des acteurs ACME sur les Lanes avec les conditions Groovy sur les passerelles XOR, puis exécution des scénarios dans Bonita Portal.
+Merci Abdelmalek. Voici nos deux premiers processus modélisés en BPMN 2.0.
 
-### [SLIDE 6 + DÉMO LIVE BONITA & TRELLO/JIRA — 4:10 à 5:30] Démonstration en direct & Conclusion
-> Action écran : Montrer brièvement la Slide 6 (10 s), puis basculer sur Bonita Studio, Bonita User Application (Portal) et enfin votre tableau Trello / Jira.
+Dans P1 (Prise de RDV), dès qu'une demande arrive, une règle automatique vérifie le créneau, l'urgence et si le patient est bloqué :
+- Cas normal : le créneau est réservé et confirmé avec un code RDV.
+- Créneau complet : le patient entre en liste d'attente FIFO.
+- Urgence ou patient bloqué : décision humaine non programmable, donc envoyée à la secrétaire.
 
-Passons maintenant à la démonstration directe dans nos outils :
+À droite, P2 (Rappel J-1) démarre automatiquement la veille à 9h00, envoie un rappel et attend sur une Event-Based Gateway trois cas :
+- Le patient confirme.
+- Il annule, et la place est aussitôt proposée au 1er en liste d'attente.
+- Passé 12h sans réponse, la secrétaire le relance par téléphone.
 
-1. Dans Bonita Studio, voici notre processus importé et validé sans aucune erreur dans le panneau Problems, notre modèle de données métier DemandeRDV déployé dans le BDM, le mappage des acteurs sur Walter Bates pour les tests, et les expressions Groovy configurées sur les passerelles.
-2. En cliquant sur Run, nous arrivons dans Bonita User Application. Je démarre un cas, puis dans Task list je prends la tâche « Enregistrer arrivée & orienter salle d'attente » et je clique sur Execute. En rafraîchissant, la tâche suivante du médecin « Saisir synthèse & clôturer acte » apparaît aussitôt ; une fois exécutée, la passerelle parallèle clôture automatiquement le cas, que l'on retrouve terminé dans Cases / Archived.
-3. Enfin, voici notre tableau de gestion de projet sous Trello / Jira où les dix tâches réparties sur nos quatre phases ont été suivies entre nous trois.
+### [SLIDE 4 — ~45 sec] Processus Cible P3 (Jour J & SIAD)
+> Écran : Slide 4
 
-En conclusion, cette démarche As-Is vers To-Be sous Bizagi, Bonita et Trello/Jira nous a permis de passer d'un processus papier sujet au bruit vers trois workflows rigoureux et testés, tout en documentant de façon transparente nos appuis techniques IA dans la section 8 du rapport. Merci à tous pour votre attention !
+Enfin, P3 gère le jour de la consultation. À l'accueil, la secrétaire vérifie l'arrivée sous 15 minutes :
+- S'il est absent, le système compte un No-Show et ferme le dossier (Terminate).
+- S'il est présent, le médecin consulte, saisit sa synthèse et peut planifier un contrôle (en rappelant P1).
+- À la fin, une passerelle parallèle AND envoie le récapitulatif au patient et met à jour les statistiques du cabinet dans le SIAD.
+
+Je laisse la parole à Yacine Red pour la démo Bonita et Trello.
+
+---
+
+## PARTIE 3 — SADEDDINE Yacine Red (3:20 → 5:10 · ~1 min 50)
+
+### [SLIDE 5 — ~25 sec] Mise en œuvre Bonita BPMS
+> Écran : Slide 5
+
+Merci Mohamed Ilies. Pour exécuter ces schémas, nous avons choisi Bonita Studio et Bonita Portal en suivant 4 étapes : import des diagrammes BPMN, création du modèle de données DemandeRDV dans le BDM, mappage des acteurs ACME avec les conditions Groovy, puis tests dans le portail.
+
+### [DÉMO LIVE — ~1 min 10] Bonita Studio, Portal & Trello
+> Écran : basculer sur Bonita Studio → Bonita Portal → Trello
+
+Je vous montre rapidement nos outils en direct :
+- Dans Bonita Studio : voici le diagramme validé avec 0 erreur dans Validation status, notre BDM DemandeRDV, les acteurs configurés sur walter.bates et les expressions Groovy sur les passerelles.
+- Dans Bonita User Application (Portal) : quand on lance un cas, les tâches humaines arrivent dans To do. On clique Take, puis Execute, et une fois le parcours terminé on retrouve nos 5 tâches accomplies (Done tasks 5/5) ainsi que le cas clôturé dans Archived cases.
+- Sous Trello : voici notre tableau Kanban réel avec les 10 tâches réparties sur les 4 phases et validées par notre équipe.
+
+### [SLIDE 6 — ~15 sec] Conclusion
+> Écran : Slide 6
+
+En conclusion, ce projet nous a permis de transformer une gestion papier lente en 3 workflows BPMN exécutables et traçables sous Bonita, tout en documentant nos appuis IA dans la section 8 du rapport. Merci pour votre attention !
