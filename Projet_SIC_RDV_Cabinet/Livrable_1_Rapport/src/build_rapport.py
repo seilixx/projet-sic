@@ -34,7 +34,8 @@ def build_html() -> str:
     img_p2 = path_uri(os.path.join(SCHEMAS_DIR, "bizagi_02_To_Be_P2.png"))
     img_p3 = path_uri(os.path.join(SCHEMAS_DIR, "bizagi_03_To_Be_P3.png"))
     img_bonita_studio = path_uri(os.path.join(BONITA_DIR, "bonita_studio_p3.png"))
-    img_bonita_done = path_uri(os.path.join(BONITA_DIR, "bonita_done_tasks.png"))
+    img_bonita_done = path_uri(os.path.join(BONITA_DIR, "bonita_p1_p3_done_tasks.png"))
+    img_bonita_arch = path_uri(os.path.join(BONITA_DIR, "bonita_p1_archived.png"))
     img_trello_board = path_uri(os.path.join(GEST_DIR, "trello_kanban.jpg"))
     img_trello_table = path_uri(os.path.join(GEST_DIR, "trello_tableau.jpg"))
 
@@ -72,33 +73,34 @@ def build_html() -> str:
     margin: 0;
   }}
   .cover {{
-    border: 1.5px solid #cbd5e1;
-    border-top: 6px solid #0f52ba;
-    border-radius: 6px;
-    padding: 26px 28px;
+    font-family: Georgia, "Times New Roman", serif;
+    text-align: center;
+    padding: 10mm 12mm 6mm;
+    height: 238mm;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
     background: #ffffff;
-    margin-bottom: 14px;
     page-break-after: always;
   }}
-  .univ {{ font-size: 10pt; font-weight: 700; color: #0f52ba; text-transform: uppercase; letter-spacing: 0.04em; }}
-  .fac {{ font-size: 9.2pt; color: #475569; margin-bottom: 24px; }}
-  .cover-tag {{
-    display: inline-block; background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe;
-    padding: 4px 12px; border-radius: 999px; font-size: 8.8pt; font-weight: 700; margin-bottom: 12px;
+  .cover-univ {{ font-size: 16pt; font-weight: 700; color: #111827; line-height: 1.3; margin-top: 8px; }}
+  .cover-m2 {{ font-size: 12.5pt; color: #374151; margin-top: 5px; }}
+  .cover-box {{
+    width: 100%;
+    border-top: 2.2px solid #111827;
+    border-bottom: 2.2px solid #111827;
+    padding: 16px 12px;
+    margin: 22px 0;
   }}
-  .cover h1 {{ font-size: 20pt; color: #0f172a; margin: 4px 0 10px; line-height: 1.22; }}
-  .cover .lead {{ font-size: 10.8pt; color: #334155; margin-bottom: 24px; }}
-  .meta-box {{
-    background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 14px 18px; margin-bottom: 18px;
-  }}
-  .meta-box h3 {{ margin: 0 0 8px; font-size: 9.6pt; color: #0f52ba; text-transform: uppercase; }}
-  .meta-table {{ width: 100%; border-collapse: collapse; font-size: 9.3pt; }}
-  .meta-table td {{ padding: 4px 6px; border-bottom: 1px solid #e2e8f0; }}
-  .meta-table tr:last-child td {{ border-bottom: none; }}
-  .toc {{ background: #fff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 12px 18px; }}
-  .toc h3 {{ margin: 0 0 6px; font-size: 9.8pt; color: #0f172a; }}
-  .toc ol {{ margin: 0; padding-left: 18px; font-size: 9.2pt; columns: 2; column-gap: 24px; }}
-  .toc li {{ margin-bottom: 3px; }}
+  .cover-box h1 {{ font-size: 20pt; font-weight: 400; color: #111827; margin: 0 0 10px; }}
+  .cover-box .sub {{ font-size: 13.5pt; font-weight: 700; color: #1f2937; line-height: 1.4; margin: 0; }}
+  .cover-authors {{ font-size: 12pt; color: #111827; line-height: 1.85; }}
+  .cover-authors .lbl {{ font-weight: 700; margin-bottom: 6px; font-size: 12.5pt; }}
+  .cover-authors .stu {{ font-style: italic; }}
+  .cover-enc {{ font-size: 11pt; color: #374151; margin-top: 14px; }}
+  .cover-year {{ font-size: 11.5pt; font-weight: 700; color: #111827; padding-top: 8px; }}
 
   h2 {{
     font-size: 12.2pt; color: #0f52ba; border-bottom: 1.5px solid #cbd5e1;
@@ -157,40 +159,36 @@ def build_html() -> str:
 
 <!-- ==================== PAGE DE GARDE ==================== -->
 <section class="cover">
-  <div class="univ">Université des Sciences et de la Technologie Houari Boumediene (USTHB)</div>
-  <div class="fac">Faculté d'Informatique · Master 2 Ingénierie du Logiciel (M2-IL) · Année universitaire 2026–2027</div>
+  <div style="width:100%;">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 155" width="115" height="110" style="margin:0 auto 8px; display:block;">
+      <path d="M 32 76 A 48 48 0 0 1 128 76 Z" fill="#2348A6"/>
+      <path d="M 46 76 C 46 48 64 36 74 36 L 74 76 Z" fill="#FFFFFF"/>
+      <path d="M 78 76 C 78 48 96 36 106 36 L 106 76 Z" fill="#FFFFFF"/>
+      <path d="M 110 76 C 110 56 120 46 126 44 L 126 76 Z" fill="#FFFFFF"/>
+      <rect x="30" y="80" width="100" height="4" fill="#2348A6"/>
+      <text x="80" y="102" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#2348A6">جامعة هواري بومدين</text>
+      <text x="80" y="117" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#2348A6">للعلوم والتكنولوجيا</text>
+      <text x="80" y="142" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="800" letter-spacing="4" fill="#2348A6">USTHB</text>
+    </svg>
+    <div class="cover-univ">Université des Sciences et de la Technologie<br/>Houari Boumediene (USTHB)</div>
+    <div class="cover-m2">Master 2 IL</div>
 
-  <div class="cover-tag">Mini-Projet · Module Systèmes d'Information Coopératifs (SIC)</div>
-  <h1>Cartographie As-Is / To-Be en BPMN 2.0 et Mise en Œuvre sous Bonita BPMS : Gestion des Rendez-vous en Cabinet Médical</h1>
-  <p class="lead">
-    Étude de cas appliquée au <strong>Cabinet Médical « El-Amel »</strong> : analyse systémique, critique de l'existant (<em>As-Is</em>),
-    décomposition par jetons et arité, modélisation de trois processus cibles (<em>To-Be</em>) sous Bizagi Modeler et implémentation/tests sous Bonita Studio &amp; Bonita Portal.
-  </p>
+    <div class="cover-box">
+      <h1>Rapport de Projet SIC</h1>
+      <p class="sub">Cartographie As-Is / To-Be et implémentation sous Bonita BPMS :<br/>Gestion des Rendez-vous en Cabinet Médical « El-Amel »</p>
+    </div>
 
-  <div class="meta-box">
-    <h3>Identification du groupe &amp; encadrement</h3>
-    <table class="meta-table">
-      <tr><td><strong>Module &amp; Enseignante</strong></td><td>Systèmes d'Information Coopératifs (SIC) — Pr. Latifa Mahdaoui</td></tr>
-      <tr><td><strong>Membre 1 (Chef de projet / Analyste SI)</strong></td><td><em>[Nom &amp; Prénom Membre 1 — Matricule]</em></td></tr>
-      <tr><td><strong>Membre 2 (Modélisateur BPMN &amp; Tests)</strong></td><td><em>[Nom &amp; Prénom Membre 2 — Matricule]</em></td></tr>
-      <tr><td><strong>Membre 3 (Intégrateur Bonita BPMS)</strong></td><td><em>[Nom &amp; Prénom Membre 3 — Matricule]</em></td></tr>
-      <tr><td><strong>Date de remise</strong></td><td>28 Novembre 2026</td></tr>
-    </table>
+    <div class="cover-authors">
+      <div class="lbl">Réalisé par :</div>
+      <div class="stu">CHARANE Mohamed Ilies (G2) - 222231601617</div>
+      <div class="stu">SADEDDINE Yacine Red (G2) - 222231575506</div>
+      <div class="stu">AITYOUNES Abdelmalek (G2) - 222231555307</div>
+    </div>
+
+    <div class="cover-enc">Module SIC — Encadré par : <strong>Pr. Latifa Mahdaoui</strong></div>
   </div>
 
-  <div class="toc">
-    <h3>Sommaire du rapport</h3>
-    <ol>
-      <li>Contexte, choix du thème et impact métier</li>
-      <li>Analyse systémique et dimensions du SI (Chapitres I &amp; II)</li>
-      <li>Cadrage des processus : SIPOC, IGOE et Process Scoping</li>
-      <li>Cartographie de l'existant (« As-Is ») et discussion critique</li>
-      <li>Décomposition (Token &amp; Arity) et Processus cibles (To-Be)</li>
-      <li>Implémentation &amp; tests sous Bonita BPMS, choix et difficultés</li>
-      <li>Gestion du projet sous Trello / Jira et répartition des tâches</li>
-      <li>Recours aux outils d'Intelligence Artificielle (Section 8)</li>
-    </ol>
-  </div>
+  <div class="cover-year">Année Universitaire : 2026 - 2027</div>
 </section>
 
 <!-- ==================== SECTION 1 & 2 ==================== -->
@@ -420,15 +418,19 @@ def build_html() -> str:
 </p>
 
 <div class="two-col">
-  <figure>
+  <figure class="short">
     <img src="{img_bonita_studio}" alt="Workflow P3 importé dans Bonita Studio" />
-    <figcaption>Figure 6 — Modèle P3 importé et validé (0 erreur) dans Bonita Studio.</figcaption>
+    <figcaption>Figure 6 — Modèle P3 validé (0 erreur) dans Bonita Studio.</figcaption>
   </figure>
-  <figure>
-    <img src="{img_bonita_done}" alt="Tâches terminées dans Bonita Portal" />
-    <figcaption>Figure 7 — Exécution complète des 3 tâches de P3 dans Bonita Portal (Done tasks : 3/3).</figcaption>
+  <figure class="short">
+    <img src="{img_bonita_done}" alt="Tâches terminées P1 et P3 dans Bonita Portal" />
+    <figcaption>Figure 7 — Exécution des tâches humaines P1 et P3 dans Bonita Portal (Done tasks : 5/5).</figcaption>
   </figure>
 </div>
+<figure class="short">
+  <img src="{img_bonita_arch}" alt="Cas P1 archivé dans Bonita Portal" />
+  <figcaption>Figure 8 — Clôture complète et archivage du cas P1 dans Bonita Portal (Archived cases : Case ID 7).</figcaption>
+</figure>
 
 <h3>6.2 Difficultés rencontrées lors de la réalisation</h3>
 <ul>
@@ -451,19 +453,19 @@ def build_html() -> str:
   </thead>
   <tbody>
     <tr>
-      <td><strong>Membre 1</strong><br/><em>[Nom &amp; Prénom 1]</em></td>
+      <td><strong>CHARANE Mohamed Ilies</strong><br/><em>G2 · 222231601617</em></td>
       <td>Chef de projet &amp; Analyste SI</td>
-      <td>Cadrage métier (SIPOC, IGOE, Scoping), découpage systémique (SP/SOP/SI), audit et critique de l'existant As-Is, suivi Trello/Jira et rédaction du rapport (Vidéo Partie 1).</td>
+      <td>Cadrage métier (SIPOC, IGOE, Scoping), découpage systémique (SP/SOP/SI), audit et critique de l'existant As-Is, suivi Trello et rédaction du rapport (Vidéo Partie 1).</td>
     </tr>
     <tr>
-      <td><strong>Membre 2</strong><br/><em>[Nom &amp; Prénom 2]</em></td>
+      <td><strong>SADEDDINE Yacine Red</strong><br/><em>G2 · 222231575506</em></td>
       <td>Modélisateur BPMN &amp; QA</td>
       <td>Décomposition Token &amp; Arity Analysis, conception des 4 schémas BPMN 2.0 (As-Is + To-Be P1/P2/P3) sous Bizagi Modeler, validation des cas T1–T5 (Vidéo Partie 2).</td>
     </tr>
     <tr>
-      <td><strong>Membre 3</strong><br/><em>[Nom &amp; Prénom 3]</em></td>
+      <td><strong>AITYOUNES Abdelmalek</strong><br/><em>G2 · 222231555307</em></td>
       <td>Intégrateur Bonita BPMS</td>
-      <td>Importation BPMN dans Bonita Studio, conception et déploiement du BDM (<code>DemandeRDV</code>), mapping des acteurs ACME, conditions Groovy et démonstration dans Bonita Portal (Vidéo Partie 3).</td>
+      <td>Importation BPMN dans Bonita Studio, conception et déploiement du BDM (<code>DemandeRDV</code>), mapping des acteurs ACME, conditions Groovy et démo Bonita Portal (Vidéo Partie 3).</td>
     </tr>
   </tbody>
 </table>
@@ -471,11 +473,11 @@ def build_html() -> str:
 <div class="two-col">
   <figure class="short">
     <img src="{img_trello_board}" alt="Tableau Kanban Trello du mini-projet" />
-    <figcaption>Figure 8 — Tableau Kanban réel sous Trello (4 phases, 10 cartes [SIC-01] à [SIC-10]).</figcaption>
+    <figcaption>Figure 9 — Tableau Kanban réel sous Trello (4 phases, 10 cartes assignées).</figcaption>
   </figure>
   <figure class="short">
     <img src="{img_trello_table}" alt="Vue Tableau Trello des tâches achevées" />
-    <figcaption>Figure 9 — Vue Tableau Trello confirmant l'achèvement des tâches de l'équipe.</figcaption>
+    <figcaption>Figure 10 — Vue Tableau Trello confirmant l'achèvement des tâches de l'équipe.</figcaption>
   </figure>
 </div>
 
@@ -565,9 +567,10 @@ def build_docx(docx_path: str) -> None:
         ("rIdImg4", os.path.join(SCHEMAS_DIR, "bizagi_02_To_Be_P2.png"), 5800000, 2750000),
         ("rIdImg5", os.path.join(SCHEMAS_DIR, "bizagi_03_To_Be_P3.png"), 5800000, 2750000),
         ("rIdImg6", os.path.join(BONITA_DIR, "bonita_studio_p3.png"), 5600000, 3150000),
-        ("rIdImg7", os.path.join(BONITA_DIR, "bonita_done_tasks.png"), 5600000, 3050000),
-        ("rIdImg8", os.path.join(GEST_DIR, "trello_kanban.jpg"), 5600000, 2900000),
-        ("rIdImg9", os.path.join(GEST_DIR, "trello_tableau.jpg"), 5600000, 2900000),
+        ("rIdImg7", os.path.join(BONITA_DIR, "bonita_p1_p3_done_tasks.png"), 5600000, 3050000),
+        ("rIdImg8", os.path.join(BONITA_DIR, "bonita_p1_archived.png"), 5600000, 3050000),
+        ("rIdImg9", os.path.join(GEST_DIR, "trello_kanban.jpg"), 5600000, 2900000),
+        ("rIdImg10", os.path.join(GEST_DIR, "trello_tableau.jpg"), 5600000, 2900000),
     ]
 
     def p_xml(text: str, bold: bool = False, size: int = 21, color: str = "1E293B", space_after: int = 120, align: str = "both") -> str:
@@ -627,17 +630,17 @@ def build_docx(docx_path: str) -> None:
         return "".join(t)
 
     body_parts = [
-        p_xml("UNIVERSITÉ DES SCIENCES ET DE LA TECHNOLOGIE HOUARI BOUMEDIENE (USTHB)", bold=True, size=22, color="0F52BA", space_after=40, align="left"),
-        p_xml("Faculté d'Informatique · Master 2 Ingénierie du Logiciel · Module SIC (2026–2027) · Pr. Latifa Mahdaoui", size=18, color="475569", space_after=180, align="left"),
-        p_xml("RAPPORT DU MINI-PROJET SIC : Cartographie As-Is / To-Be en BPMN 2.0 et Mise en Œuvre sous Bonita BPMS (Cabinet Médical El-Amel)", bold=True, size=30, color="0F172A", space_after=140, align="left"),
-        table_xml(
-            ["Rôle dans l'équipe", "Nom, Prénom & Matricule"],
-            [
-                ["Membre 1 (Chef de projet / Analyste SI)", "[À compléter : Nom Prénom 1 — Matricule]"],
-                ["Membre 2 (Modélisateur BPMN & Tests)", "[À compléter : Nom Prénom 2 — Matricule]"],
-                ["Membre 3 (Intégrateur Bonita BPMS)", "[À compléter : Nom Prénom 3 — Matricule]"],
-            ],
-        ),
+        p_xml("Université des Sciences et de la Technologie", bold=True, size=30, color="111827", space_after=40, align="center"),
+        p_xml("Houari Boumediene (USTHB)", bold=True, size=30, color="111827", space_after=80, align="center"),
+        p_xml("Master 2 IL", size=24, color="374151", space_after=260, align="center"),
+        p_xml("Rapport de Projet SIC", size=34, color="111827", space_after=100, align="center"),
+        p_xml("Cartographie As-Is / To-Be et implémentation sous Bonita BPMS : Gestion des Rendez-vous en Cabinet Médical « El-Amel »", bold=True, size=24, color="1F2937", space_after=280, align="center"),
+        p_xml("Réalisé par :", bold=True, size=24, color="111827", space_after=100, align="center"),
+        p_xml("CHARANE Mohamed Ilies (G2) - 222231601617", size=22, color="111827", space_after=60, align="center"),
+        p_xml("SADEDDINE Yacine Red (G2) - 222231575506", size=22, color="111827", space_after=60, align="center"),
+        p_xml("AITYOUNES Abdelmalek (G2) - 222231555307", size=22, color="111827", space_after=200, align="center"),
+        p_xml("Module SIC — Encadré par : Pr. Latifa Mahdaoui", size=20, color="374151", space_after=300, align="center"),
+        p_xml("Année Universitaire : 2026 - 2027", bold=True, size=22, color="111827", space_after=120, align="center"),
         '<w:p><w:r><w:br w:type="page"/></w:r></w:p>',
         h_xml("1. Contexte, choix du thème et impact métier"),
         p_xml("Dans le cadre du module Systèmes d'Information Coopératifs (SIC), nous avons choisi la thématique de la réservation et du suivi des rendez-vous médicaux au sein d'un cabinet pluridisciplinaire de proximité (Cabinet Médical « El-Amel » : deux médecins et une secrétaire médicale). Ce thème répond à des problèmes quotidiens concrets : saturation du standard téléphonique entre 8h et 10h, erreurs de report sur registre papier, attente subie et créneaux perdus par absences non prévenues (no-shows)."),
@@ -659,19 +662,20 @@ def build_docx(docx_path: str) -> None:
         img_xml("rIdImg5", 5800000, 2900000, "Figure 5 — Processus Cible 3 (To-Be) : Accueil Jour J, Consultation, Clôture et SIAD.", 5),
         h_xml("6. Implémentation et tests sous Bonita BPMS"),
         p_xml("Les diagrammes As-Is et To-Be ont été modélisés au standard BPMN 2.0 sous Bizagi Modeler, puis importés et rendus exécutables dans Bonita Studio : création et déploiement du BDM (DemandeRDV), mappage des acteurs ACME sur les Lanes, écriture des conditions Groovy sur les passerelles XOR et exécution/validation dans Bonita User Application (Portal)."),
-        img_xml("rIdImg6", 5600000, 3150000, "Figure 6 — Modèle P3 importé et validé (0 erreur) dans Bonita Studio.", 6),
-        img_xml("rIdImg7", 5600000, 3050000, "Figure 7 — Exécution complète des 3 tâches de P3 dans Bonita Portal (Done tasks : 3/3).", 7),
+        img_xml("rIdImg6", 5600000, 3150000, "Figure 6 — Modèle P3 validé (0 erreur) dans Bonita Studio.", 6),
+        img_xml("rIdImg7", 5600000, 3050000, "Figure 7 — Exécution des tâches humaines P1 et P3 dans Bonita Portal (Done tasks : 5/5).", 7),
+        img_xml("rIdImg8", 5600000, 3050000, "Figure 8 — Clôture complète et archivage du cas P1 dans Bonita Portal (Archived cases : Case ID 7).", 8),
         h_xml("7. Gestion du projet sous Trello et répartition des tâches"),
         table_xml(
             ["Membre", "Rôle", "Contributions"],
             [
-                ["Membre 1", "Chef de projet / Analyste SI", "SIPOC, IGOE, découpage systémique, critique As-Is, suivi Trello, rapport (Vidéo Partie 1)"],
-                ["Membre 2", "Modélisateur BPMN & QA", "Token & Arity Analysis, schémas BPMN 2.0 sous Bizagi, validation T1–T5 (Vidéo Partie 2)"],
-                ["Membre 3", "Intégrateur Bonita BPMS", "Import Bonita Studio, BDM DemandeRDV, mapping acteurs, Groovy et démo Bonita Portal (Vidéo Partie 3)"],
+                ["CHARANE Mohamed Ilies (G2 - 222231601617)", "Chef de projet / Analyste SI", "SIPOC, IGOE, découpage systémique, critique As-Is, suivi Trello, rapport (Vidéo Partie 1)"],
+                ["SADEDDINE Yacine Red (G2 - 222231575506)", "Modélisateur BPMN & QA", "Token & Arity Analysis, schémas BPMN 2.0 sous Bizagi, validation T1–T5 (Vidéo Partie 2)"],
+                ["AITYOUNES Abdelmalek (G2 - 222231555307)", "Intégrateur Bonita BPMS", "Import Bonita Studio, BDM DemandeRDV, mapping acteurs, Groovy et démo Bonita Portal (Vidéo Partie 3)"],
             ],
         ),
-        img_xml("rIdImg8", 5600000, 2900000, "Figure 8 — Tableau Kanban réel sous Trello (4 phases, 10 cartes).", 8),
-        img_xml("rIdImg9", 5600000, 2100000, "Figure 9 — Vue Tableau Trello confirmant l'achèvement des tâches.", 9),
+        img_xml("rIdImg9", 5600000, 2900000, "Figure 9 — Tableau Kanban réel sous Trello (4 phases, 10 cartes assignées).", 9),
+        img_xml("rIdImg10", 5600000, 2900000, "Figure 10 — Vue Tableau Trello confirmant l'achèvement des tâches.", 10),
         h_xml("8. Ressources IA utilisées (Section 8 du cahier des charges)"),
         table_xml(
             ["Problème", "Outil IA", "Utilité apportée", "Raison du choix & vérification"],

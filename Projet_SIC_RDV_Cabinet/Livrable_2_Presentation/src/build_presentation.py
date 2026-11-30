@@ -62,7 +62,7 @@ def build_slides_html() -> str:
     img_p2 = path_uri(os.path.join(SCHEMAS_DIR, "bizagi_02_To_Be_P2.png"))
     img_p3 = path_uri(os.path.join(SCHEMAS_DIR, "bizagi_03_To_Be_P3.png"))
     img_bonita_studio = path_uri(os.path.join(BONITA_DIR, "bonita_studio_p3.png"))
-    img_bonita_portal = path_uri(os.path.join(BONITA_DIR, "bonita_done_tasks.png"))
+    img_bonita_portal = path_uri(os.path.join(BONITA_DIR, "bonita_p1_p3_done_tasks.png"))
     img_kanban = path_uri(os.path.join(GEST_DIR, "trello_kanban.jpg"))
 
     return f"""<!DOCTYPE html>
@@ -141,9 +141,9 @@ def build_slides_html() -> str:
       exécution sous Bonita Studio / Portal et gestion sous Trello / Jira.
     </p>
     <div class="badge-row">
-      <div class="hero-badge"><strong>Partie 1 :</strong> Membre 1 — Cadrage SI &amp; As-Is</div>
-      <div class="hero-badge"><strong>Partie 2 :</strong> Membre 2 — Processus To-Be (BPMN)</div>
-      <div class="hero-badge"><strong>Partie 3 :</strong> Membre 3 — Démo Bonita &amp; Trello/Jira</div>
+      <div class="hero-badge"><strong>Partie 1 :</strong> CHARANE Mohamed Ilies — Cadrage SI &amp; As-Is</div>
+      <div class="hero-badge"><strong>Partie 2 :</strong> SADEDDINE Yacine Red — Processus To-Be (BPMN)</div>
+      <div class="hero-badge"><strong>Partie 3 :</strong> AITYOUNES Abdelmalek — Démo Bonita &amp; Trello</div>
     </div>
   </div>
   <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:12px; background:rgba(15,23,42,0.45); padding:12px 16px; border-radius:10px; border:1px solid rgba(255,255,255,0.18);">
@@ -326,8 +326,8 @@ def build_slides_html() -> str:
         <div class="cap">Suivi du projet (Trello / Jira) : 10 tâches sur 4 phases</div>
       </div>
       <div class="card" style="margin-top:8px;">
-        <h3>Répartition de l'équipe</h3>
-        <p><strong>Membre 1 :</strong> Cadrage SI, As-Is, Rapport · <strong>Membre 2 :</strong> Token/Arity, BPMN Bizagi · <strong>Membre 3 :</strong> Bonita BDM, Groovy &amp; Tests Portal.</p>
+        <h3>Répartition de l'équipe (G2)</h3>
+        <p><strong>CHARANE M. Ilies :</strong> Cadrage SI, As-Is, Rapport · <strong>SADEDDINE Y. Red :</strong> Token/Arity, BPMN Bizagi · <strong>AITYOUNES Abdelmalek :</strong> Bonita BDM, Groovy &amp; Tests Portal.</p>
       </div>
     </div>
   </div>
@@ -346,7 +346,7 @@ def build_pptx(pptx_path: str) -> None:
         ("rIdImg3", os.path.join(SCHEMAS_DIR, "bizagi_02_To_Be_P2.png")),
         ("rIdImg4", os.path.join(SCHEMAS_DIR, "bizagi_03_To_Be_P3.png")),
         ("rIdImg5", os.path.join(BONITA_DIR, "bonita_studio_p3.png")),
-        ("rIdImg6", os.path.join(BONITA_DIR, "bonita_done_tasks.png")),
+        ("rIdImg6", os.path.join(BONITA_DIR, "bonita_p1_p3_done_tasks.png")),
         ("rIdImg7", os.path.join(GEST_DIR, "trello_kanban.jpg")),
     ]
 
@@ -402,9 +402,9 @@ def build_pptx(pptx_path: str) -> None:
                     ("Cartographie As-Is / To-Be (Bizagi) & Workflows Bonita — Cabinet « El-Amel »", 20, False, "E2E8F0"),
                 ])
                 + txt_box(4, "Team", 600000, 3400000, 11000000, 2200000, [
-                    ("Partie 1 — Membre 1 : Contexte, Découpage SI, SIPOC/IGOE & Critique As-Is", 16, True, "6EE7B7"),
-                    ("Partie 2 — Membre 2 : Token/Arity Analysis & Processus To-Be (P1, P2, P3)", 16, True, "6EE7B7"),
-                    ("Partie 3 — Membre 3 : Démo Bonita Studio/Portal & Suivi Trello/Jira", 16, True, "6EE7B7"),
+                    ("Partie 1 — CHARANE Mohamed Ilies : Contexte, Découpage SI, SIPOC/IGOE & Critique As-Is", 16, True, "6EE7B7"),
+                    ("Partie 2 — SADEDDINE Yacine Red : Token/Arity Analysis & Processus To-Be (P1, P2, P3)", 16, True, "6EE7B7"),
+                    ("Partie 3 — AITYOUNES Abdelmalek : Démo Bonita Studio/Portal & Suivi Trello", 16, True, "6EE7B7"),
                 ], fill_hex="1E293B"),
                 bg_hex="0F172A",
             ),
@@ -489,10 +489,10 @@ def build_pptx(pptx_path: str) -> None:
                 ], fill_hex="FFFBEB")
                 + pic_box(4, "ImgKB", "rIdImg7", 6050000, 950000, 5750000, 2450000)
                 + txt_box(5, "Team6", 6050000, 3600000, 5750000, 2700000, [
-                    ("Répartition de l'équipe (Trello / Jira)", 14, True, "0F52BA"),
-                    ("• Membre 1 : Cadrage SI, As-Is, Rapport.", 12, False, "1E293B"),
-                    ("• Membre 2 : Token/Arity, BPMN Bizagi.", 12, False, "1E293B"),
-                    ("• Membre 3 : Bonita Studio/Portal & Tests.", 12, False, "1E293B"),
+                    ("Répartition de l'équipe (Trello — Groupe 2)", 14, True, "0F52BA"),
+                    ("• CHARANE Mohamed Ilies : Cadrage SI, As-Is, Rapport.", 12, False, "1E293B"),
+                    ("• SADEDDINE Yacine Red : Token/Arity, BPMN Bizagi.", 12, False, "1E293B"),
+                    ("• AITYOUNES Abdelmalek : Bonita Studio/Portal & Tests.", 12, False, "1E293B"),
                 ], fill_hex="F8FAFC"),
             ),
             [("rIdImg7", imgs[6][1])],

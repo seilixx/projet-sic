@@ -37,12 +37,11 @@
 - [x] Création et déploiement du **Business Data Model (BDM)** : objet `DemandeRDV` (`guide_bonita/bom.xml`)
 - [x] Configuration de l'organisation et **Actor mapping** (association de l'utilisateur de test `walter.bates`)
 - [x] Configuration de **P3 (`Process_Pool_Cabinet_P3`)** : variable métier `demandeRDV`, flux par défaut + conditions Groovy sur les passerelles XOR, correction de la *Send Task* (`0` erreur dans *Validation status*)
-- [x] Exécution complète de **P3** dans **Bonita User Application (Portal)** sur `localhost:8080` : 3 tâches terminées (`Done tasks : 3/3` — `bonita_done_tasks.png`)
+- [x] Exécution complète de **P3** et **P1** dans **Bonita User Application (Portal)** sur `localhost:8080` : 5 tâches terminées (`Done tasks : 5/5` — `bonita_p1_p3_done_tasks.png`) et cas P1 archivé (`Case ID 7` — `bonita_p1_archived.png`)
 
 ### Ce qu'il vous reste à exécuter dans Bonita avant la vidéo & le dépôt
 - [ ] *(Optionnel)* Tester la branche **No-Show** de P3 (`patientPresent = false`)
-- [ ] Configurer les acteurs, la variable `demandeRDV` et les conditions Groovy sur **P1 (`01_To_Be_Prise_Confirmation_RDV`)** puis tester dans Bonita Portal (cas libre, liste d'attente, escalade urgence/bloqué)
-- [ ] Configurer les acteurs, la variable `demandeRDV`, les conditions Groovy et le timer de test (`15s`) sur **P2 (`02_To_Be_Rappel_Annulation_Report_RDV`)** puis tester dans Bonita Portal
+- [ ] Configurer les acteurs, la variable `demandeRDV`, les conditions Groovy et le timer de test (`10s`) sur **P2 (`02_To_Be_Rappel_Annulation_Report_RDV`)** puis tester dans Bonita Portal
 - [ ] Exporter le projet Bonita depuis Bonita Studio (**Export → BOS archive...** → fichier `.bos`) pour l'inclure dans le Livrable 3 sur Google Drive
 
 ---
@@ -58,15 +57,13 @@
 ## 5. Livrables 1 & 2 (Rapport, Slides & Vidéo)
 
 ### Livrable 1 : Rapport (`Livrable_1_Rapport/`)
-- [x] Rapport complet rédigé et mis en page en **8 pages** (`Rapport_MiniProjet_SIC_RDV_Cabinet.pdf` & `.docx` éditable), incluant As-Is/To-Be, méthode du cours, captures Bonita Studio/Portal et **Section 8 (Usage des outils IA)**
-- [ ] Remplacer `[Nom & Prénom Membre 1/2/3 — Matricule]` par vos vrais noms et matricules dans le `.docx` (ou dans `src/build_rapport.py` puis relancer) et exporter le PDF final (vérifier qu'il reste entre **5 et 10 pages**)
+- [x] Rapport complet rédigé et mis en page en **8–9 pages** (`Rapport_MiniProjet_SIC_RDV_Cabinet.pdf` & `.docx` éditable), avec page de garde USTHB du trinôme (CHARANE Mohamed Ilies, SADEDDINE Yacine Red, AITYOUNES Abdelmalek), As-Is/To-Be, captures Bizagi, Bonita P1/P3, Trello et **Section 8 (Usage des outils IA)**
 
 ### Livrable 2 : Présentation & Vidéo (`Livrable_2_Presentation/`)
-- [x] Support de **6 slides** généré (`Presentation_SIC_RDV_Cabinet.pdf` & `.pptx` éditable)
+- [x] Support de **6 slides** généré (`Presentation_SIC_RDV_Cabinet.pdf` & `.pptx` éditable) avec les noms du trinôme
 - [x] **Script vidéo minuté (5 min 30 s)** pour **3 personnes / 3 parties** rédigé (`Script_Video_3_Personnes.md` & `.pdf`)
 - [x] Guide simplifié pour toute l'équipe généré (`GUIDE_COMPREHENSION_VIDEO_ET_DEPOT.md` & `.pdf`)
-- [ ] Ajouter vos 3 vrais noms sur la **Slide 1** du `.pptx` / PDF
-- [ ] Répéter puis enregistrer la **vidéo (5 à 6 minutes max)** avec les 3 intervenants et la démo live dans **Bonita Studio / Portal** + **Trello / Jira**
+- [ ] Répéter puis enregistrer la **vidéo (5 à 6 minutes max)** avec les 3 intervenants et la démo live dans **Bonita Studio / Portal** + **Trello**
 
 ---
 
