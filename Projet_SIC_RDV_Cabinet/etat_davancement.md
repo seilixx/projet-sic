@@ -23,8 +23,10 @@
 - [x] **Processus Cible 1 (To-Be)** : Prise et Confirmation de Rendez-vous (`01_To_Be_Prise_Confirmation_RDV.bpmn` / `.svg` / `.png`)
 - [x] **Processus Cible 2 (To-Be)** : Rappel J-1, *Event-Based Gateway*, Annulation/Report & Réattribution FIFO (`02_To_Be_Rappel_Annulation_Report_RDV.bpmn` / `.svg` / `.png`)
 - [x] **Processus Cible 3 (To-Be)** : Accueil Jour J, Gestion *No-Show*, Consultation, Clôture parallèle & SIAD (`03_To_Be_Accueil_Consultation_Cloture.bpmn` / `.svg` / `.png`)
+- [x] Cartographie globale simple d'articulation des 3 processus (`schemas_bpmn/00_Cartographie_Globale_3_Processus.png` / `.svg`)
 - [x] Validation de conformité des symboles par rapport à `BPMN2-SymbolsSummary.pdf` et vérification de l'intégrité XML (`.bpmn`)
-- [ ] *(Optionnel)* Sauvegarder les diagrammes au format natif `.bpm` dans **Bizagi Modeler** (via *Export/Import → Import → BPMN*) si vous souhaitez joindre aussi les `.bpm`
+- [x] Importation et validation visuelle dans **Bizagi Modeler** (`schemas_bpmn/bizagi_p1.png`)
+- [ ] *(Optionnel)* Sauvegarder les diagrammes au format natif `.bpm` dans **Bizagi Modeler** si vous souhaitez joindre aussi les `.bpm`
 
 ---
 
@@ -35,21 +37,21 @@
 - [x] Création et déploiement du **Business Data Model (BDM)** : objet `DemandeRDV` (`guide_bonita/bom.xml`)
 - [x] Configuration de l'organisation et **Actor mapping** (association de l'utilisateur de test `walter.bates`)
 - [x] Configuration de **P3 (`Process_Pool_Cabinet_P3`)** : variable métier `demandeRDV`, flux par défaut + conditions Groovy sur les passerelles XOR, correction de la *Send Task* (`0` erreur dans *Validation status*)
-- [x] Premier lancement réussi dans **Bonita User Application (Portal)** sur `localhost:8080` : tâche `Enregistrer arrivée & orienter salle d'attente` exécutable (`bonita_portal_test.png`)
+- [x] Exécution complète de **P3** dans **Bonita User Application (Portal)** sur `localhost:8080` : 3 tâches terminées (`Done tasks : 3/3` — `bonita_done_tasks.png`)
 
 ### Ce qu'il vous reste à exécuter dans Bonita avant la vidéo & le dépôt
-- [ ] Terminer l'exécution complète de **P3** dans Bonita Portal (`Execute` sur l'accueil → `Take / Execute` sur `Saisir synthèse & clôturer acte` → vérifier le cas terminé dans *Cases → Archived*) + tester la branche **No-Show** (`patientPresent = false`)
+- [ ] *(Optionnel)* Tester la branche **No-Show** de P3 (`patientPresent = false`)
 - [ ] Configurer les acteurs, la variable `demandeRDV` et les conditions Groovy sur **P1 (`01_To_Be_Prise_Confirmation_RDV`)** puis tester dans Bonita Portal (cas libre, liste d'attente, escalade urgence/bloqué)
 - [ ] Configurer les acteurs, la variable `demandeRDV`, les conditions Groovy et le timer de test (`15s`) sur **P2 (`02_To_Be_Rappel_Annulation_Report_RDV`)** puis tester dans Bonita Portal
 - [ ] Exporter le projet Bonita depuis Bonita Studio (**Export → BOS archive...** → fichier `.bos`) pour l'inclure dans le Livrable 3 sur Google Drive
 
 ---
 
-## 4. Gestion du Mini-Projet (Trello / Jira)
+## 4. Gestion du Mini-Projet (Trello)
 
-- [x] Découpage du projet en 10 tâches sur 4 phases réparties entre 3 membres (`gestion_projet/tableau_taches_kanban.csv` + `suivi_projet_kanban.html` / `.png`)
-- [ ] Importer `tableau_taches_kanban.csv` dans votre compte **Trello** ou **Jira**, prendre **1 à 2 captures d'écran** réelles (et remplacer la Figure 7 du rapport si besoin)
-- [ ] Garder le tableau Trello / Jira ouvert dans un onglet pour la fin de la démonstration vidéo
+- [x] Découpage du projet en 10 tâches sur 4 phases réparties entre 3 membres (`gestion_projet/tableau_taches_kanban.csv`)
+- [x] Création du vrai tableau Kanban sous **Trello** (`Mini-Projet-SIC`) avec les 10 cartes `[SIC-01]` à `[SIC-10]` marquées terminées (`trello_kanban.jpg` & `trello_tableau.png`, intégrées dans le rapport)
+- [ ] Garder le tableau Trello ouvert dans un onglet pour la fin de la démonstration vidéo
 
 ---
 

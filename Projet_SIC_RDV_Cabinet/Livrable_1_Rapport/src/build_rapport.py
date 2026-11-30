@@ -29,12 +29,15 @@ def path_uri(p: str) -> str:
 
 def build_html() -> str:
     img_asis = path_uri(os.path.join(SCHEMAS_DIR, "00_As_Is_Gestion_RDV_Papier.png"))
+    img_glob = path_uri(os.path.join(SCHEMAS_DIR, "00_Cartographie_Globale_3_Processus.png"))
+    img_bizagi = path_uri(os.path.join(SCHEMAS_DIR, "bizagi_p1.png"))
     img_p1 = path_uri(os.path.join(SCHEMAS_DIR, "01_To_Be_Prise_Confirmation_RDV.png"))
     img_p2 = path_uri(os.path.join(SCHEMAS_DIR, "02_To_Be_Rappel_Annulation_Report_RDV.png"))
     img_p3 = path_uri(os.path.join(SCHEMAS_DIR, "03_To_Be_Accueil_Consultation_Cloture.png"))
     img_bonita_studio = path_uri(os.path.join(BONITA_DIR, "bonita_studio_p3.png"))
-    img_bonita_portal = path_uri(os.path.join(BONITA_DIR, "bonita_portal_test.png"))
-    img_kanban = path_uri(os.path.join(GEST_DIR, "suivi_projet_kanban.png"))
+    img_bonita_done = path_uri(os.path.join(BONITA_DIR, "bonita_done_tasks.png"))
+    img_trello_board = path_uri(os.path.join(GEST_DIR, "trello_kanban.jpg"))
+    img_trello_table = path_uri(os.path.join(GEST_DIR, "trello_tableau.png"))
 
     return f"""<!DOCTYPE html>
 <html lang="fr">
@@ -124,12 +127,13 @@ def build_html() -> str:
   .callout.warn {{ background: #fffbeb; border-left-color: #d97706; }}
 
   figure {{
-    margin: 8px 0 11px; text-align: center; page-break-inside: avoid;
-    border: 1px solid #e2e8f0; border-radius: 5px; padding: 6px; background: #fff;
+    margin: 6px 0 9px; text-align: center; page-break-inside: avoid;
+    border: 1px solid #e2e8f0; border-radius: 5px; padding: 5px; background: #fff;
   }}
-  figure img {{ max-width: 100%; max-height: 245px; width: auto; height: auto; }}
-  figure.tall img {{ max-height: 280px; }}
-  figcaption {{ font-size: 8.3pt; color: #475569; margin-top: 4px; font-style: italic; }}
+  figure img {{ max-width: 100%; max-height: 215px; width: auto; height: auto; }}
+  figure.tall img {{ max-height: 240px; }}
+  figure.short img {{ max-height: 155px; }}
+  figcaption {{ font-size: 8.2pt; color: #475569; margin-top: 3px; font-style: italic; }}
 
   .two-col {{ display: grid; grid-template-columns: 1fr 1fr; gap: 10px; page-break-inside: avoid; }}
   .token-strip {{
@@ -341,6 +345,11 @@ def build_html() -> str:
   et à une rupture temporelle nette (demande immédiate, campagne asynchrone la veille à J-1, puis exécution physique le jour J).
 </p>
 
+<figure class="short">
+  <img src="{img_glob}" alt="Cartographie globale des trois processus" />
+  <figcaption>Figure 2 — Cartographie globale et articulation des trois processus retenus (P1, P2, P3).</figcaption>
+</figure>
+
 <h3>5.2 Processus Cible 1 (To-Be) : Prise et Confirmation de Rendez-vous</h3>
 <p>
   Ce premier processus articule le Front Office (Pool <em>Patient</em>) et le Back Office (Pool <em>Cabinet Médical</em>). Dès réception de la demande,
@@ -352,7 +361,7 @@ def build_html() -> str:
 
 <figure class="tall">
   <img src="{img_p1}" alt="Processus Cible 1 BPMN 2.0" />
-  <figcaption>Figure 2 — Processus Cible 1 (To-Be) : Prise et Confirmation de Rendez-vous (BPMN 2.0).</figcaption>
+  <figcaption>Figure 3 — Processus Cible 1 (To-Be) : Prise et Confirmation de Rendez-vous (BPMN 2.0).</figcaption>
 </figure>
 
 <h3>5.3 Processus Cible 2 (To-Be) : Rappel J-1, Confirmation, Annulation/Report et Réattribution</h3>
@@ -365,7 +374,7 @@ def build_html() -> str:
 
 <figure class="tall">
   <img src="{img_p2}" alt="Processus Cible 2 BPMN 2.0" />
-  <figcaption>Figure 3 — Processus Cible 2 (To-Be) : Rappel J-1, Event-Based Gateway et réattribution dynamique.</figcaption>
+  <figcaption>Figure 4 — Processus Cible 2 (To-Be) : Rappel J-1, Event-Based Gateway et réattribution dynamique.</figcaption>
 </figure>
 
 <div class="pb"></div>
@@ -379,7 +388,7 @@ def build_html() -> str:
 
 <figure class="tall">
   <img src="{img_p3}" alt="Processus Cible 3 BPMN 2.0" />
-  <figcaption>Figure 4 — Processus Cible 3 (To-Be) : Accueil, Consultation, Clôture parallèle et alimentation du SIAD.</figcaption>
+  <figcaption>Figure 5 — Processus Cible 3 (To-Be) : Accueil, Consultation, Clôture parallèle et alimentation du SIAD.</figcaption>
 </figure>
 
 <!-- ==================== SECTION 6 ==================== -->
@@ -394,7 +403,7 @@ def build_html() -> str:
     <tr>
       <td><strong>Modélisation BPMN 2.0 (As-Is &amp; To-Be)</strong></td>
       <td>Bizagi Modeler, Heflo, Camunda Modeler</td>
-      <td>Modélisation au format standard <strong>BPMN 2.0 (.bpmn)</strong> compatible <strong>Bizagi Modeler</strong> et strictement aligné sur le guide <em>BPMN2-SymbolsSummary</em> du module.</td>
+      <td>Modélisation au format standard <strong>BPMN 2.0 (.bpmn)</strong> validée et visualisée sous <strong>Bizagi Modeler</strong>, strictement alignée sur le guide <em>BPMN2-SymbolsSummary</em> du module.</td>
     </tr>
     <tr>
       <td><strong>Implémentation &amp; Tests des workflows</strong></td>
@@ -408,17 +417,22 @@ def build_html() -> str:
   La mise en œuvre dans <strong>Bonita Studio</strong> a suivi les quatre étapes enseignées dans le cours : (1) importation des diagrammes BPMN 2.0
   dans Bonita Studio, (2) définition et déploiement du <em>Business Data Model</em> (<code>bom.xml</code> / objet <code>DemandeRDV</code>),
   (3) configuration des acteurs (organisation ACME, mappage des Lanes) et des expressions Groovy sur les passerelles XOR, et (4) déploiement et
-  exécution pas-à-pas dans <strong>Bonita User Application</strong> (démarrage de cas, prise en charge des tâches humaines <em>Take / Execute</em>, suivi des cas archivés).
+  exécution pas-à-pas dans <strong>Bonita User Application</strong> (démarrage de cas, prise en charge et achèvement des tâches humaines).
 </p>
+
+<figure class="short">
+  <img src="{img_bizagi}" alt="Modèle P1 sous Bizagi Modeler" />
+  <figcaption>Figure 6 — Validation visuelle de la cartographie To-Be (P1) importée dans Bizagi Modeler.</figcaption>
+</figure>
 
 <div class="two-col">
   <figure>
     <img src="{img_bonita_studio}" alt="Workflow P3 importé dans Bonita Studio" />
-    <figcaption>Figure 5 — Modèle P3 importé et validé (0 erreur) dans Bonita Studio.</figcaption>
+    <figcaption>Figure 7 — Modèle P3 importé et validé (0 erreur) dans Bonita Studio.</figcaption>
   </figure>
   <figure>
-    <img src="{img_bonita_portal}" alt="Exécution d'une tâche dans Bonita Portal" />
-    <figcaption>Figure 6 — Exécution en direct de la tâche d'accueil dans Bonita User Application (Portal).</figcaption>
+    <img src="{img_bonita_done}" alt="Tâches terminées dans Bonita Portal" />
+    <figcaption>Figure 8 — Exécution complète des 3 tâches de P3 dans Bonita Portal (Done tasks : 3/3).</figcaption>
   </figure>
 </div>
 
@@ -460,10 +474,16 @@ def build_html() -> str:
   </tbody>
 </table>
 
-<figure>
-  <img src="{img_kanban}" alt="Tableau Kanban de suivi du mini-projet" />
-  <figcaption>Figure 7 — Tableau Kanban de suivi des tâches (importable dans Trello / Jira via tableau_taches_kanban.csv).</figcaption>
-</figure>
+<div class="two-col">
+  <figure class="short">
+    <img src="{img_trello_board}" alt="Tableau Kanban Trello du mini-projet" />
+    <figcaption>Figure 9 — Tableau Kanban réel sous Trello (4 phases, 10 cartes [SIC-01] à [SIC-10]).</figcaption>
+  </figure>
+  <figure class="short">
+    <img src="{img_trello_table}" alt="Vue Tableau Trello des tâches achevées" />
+    <figcaption>Figure 10 — Vue Tableau Trello confirmant l'achèvement des tâches de l'équipe.</figcaption>
+  </figure>
+</div>
 
 <h2>8. Utilisation des outils d'Intelligence Artificielle (Section 8)</h2>
 <p>
@@ -546,12 +566,15 @@ def build_docx(docx_path: str) -> None:
     """Construit un fichier .docx valide contenant le rapport complet et les 7 figures PNG."""
     images = [
         ("rIdImg1", os.path.join(SCHEMAS_DIR, "00_As_Is_Gestion_RDV_Papier.png"), 5800000, 2560000),
-        ("rIdImg2", os.path.join(SCHEMAS_DIR, "01_To_Be_Prise_Confirmation_RDV.png"), 5800000, 2900000),
-        ("rIdImg3", os.path.join(SCHEMAS_DIR, "02_To_Be_Rappel_Annulation_Report_RDV.png"), 5800000, 2710000),
-        ("rIdImg4", os.path.join(SCHEMAS_DIR, "03_To_Be_Accueil_Consultation_Cloture.png"), 5800000, 2900000),
-        ("rIdImg5", os.path.join(BONITA_DIR, "bonita_studio_p3.png"), 5600000, 3150000),
-        ("rIdImg6", os.path.join(BONITA_DIR, "bonita_portal_test.png"), 5600000, 3050000),
-        ("rIdImg7", os.path.join(GEST_DIR, "suivi_projet_kanban.png"), 5800000, 2470000),
+        ("rIdImg2", os.path.join(SCHEMAS_DIR, "00_Cartographie_Globale_3_Processus.png"), 5600000, 1885000),
+        ("rIdImg3", os.path.join(SCHEMAS_DIR, "01_To_Be_Prise_Confirmation_RDV.png"), 5800000, 2900000),
+        ("rIdImg4", os.path.join(SCHEMAS_DIR, "02_To_Be_Rappel_Annulation_Report_RDV.png"), 5800000, 2710000),
+        ("rIdImg5", os.path.join(SCHEMAS_DIR, "03_To_Be_Accueil_Consultation_Cloture.png"), 5800000, 2900000),
+        ("rIdImg6", os.path.join(SCHEMAS_DIR, "bizagi_p1.png"), 5600000, 3150000),
+        ("rIdImg7", os.path.join(BONITA_DIR, "bonita_studio_p3.png"), 5600000, 3150000),
+        ("rIdImg8", os.path.join(BONITA_DIR, "bonita_done_tasks.png"), 5600000, 3050000),
+        ("rIdImg9", os.path.join(GEST_DIR, "trello_kanban.jpg"), 5600000, 2900000),
+        ("rIdImg10", os.path.join(GEST_DIR, "trello_tableau.png"), 5600000, 2100000),
     ]
 
     def p_xml(text: str, bold: bool = False, size: int = 21, color: str = "1E293B", space_after: int = 120, align: str = "both") -> str:
@@ -637,23 +660,26 @@ def build_docx(docx_path: str) -> None:
         img_xml("rIdImg1", 5800000, 2560000, "Figure 1 — Cartographie As-Is : gestion manuelle actuelle.", 1),
         h_xml("5. Décomposition (Token & Arity) et Processus cibles (To-Be)"),
         p_xml("En appliquant l'analyse des jetons (Demande_RDV, Rappel_PréVisite, Visite_JourJ) et l'analyse d'arité (ruptures 1:Many entre prise de RDV immédiate, campagne de rappel J-1 et visite physique le jour J), la chaîne brute se décompose rigoureusement en exactement 3 processus cibles conformes au cahier des charges :"),
-        img_xml("rIdImg2", 5800000, 2900000, "Figure 2 — Processus Cible 1 (To-Be) : Prise et Confirmation de Rendez-vous.", 2),
-        img_xml("rIdImg3", 5800000, 2710000, "Figure 3 — Processus Cible 2 (To-Be) : Rappel J-1, Event-Based Gateway et Réattribution.", 3),
-        img_xml("rIdImg4", 5800000, 2900000, "Figure 4 — Processus Cible 3 (To-Be) : Accueil Jour J, Consultation, Clôture et SIAD.", 4),
+        img_xml("rIdImg2", 5600000, 1885000, "Figure 2 — Cartographie globale et articulation des trois processus retenus (P1, P2, P3).", 2),
+        img_xml("rIdImg3", 5800000, 2900000, "Figure 3 — Processus Cible 1 (To-Be) : Prise et Confirmation de Rendez-vous.", 3),
+        img_xml("rIdImg4", 5800000, 2710000, "Figure 4 — Processus Cible 2 (To-Be) : Rappel J-1, Event-Based Gateway et Réattribution.", 4),
+        img_xml("rIdImg5", 5800000, 2900000, "Figure 5 — Processus Cible 3 (To-Be) : Accueil Jour J, Consultation, Clôture et SIAD.", 5),
         h_xml("6. Implémentation et tests sous Bonita BPMS"),
-        p_xml("Les diagrammes As-Is et To-Be ont été modélisés au standard BPMN 2.0 compatible Bizagi Modeler, puis importés et rendus exécutables dans Bonita Studio : création et déploiement du BDM (DemandeRDV), mappage des acteurs ACME sur les Lanes, écriture des conditions Groovy sur les passerelles XOR et exécution/validation dans Bonita User Application (Portal)."),
-        img_xml("rIdImg5", 5600000, 3150000, "Figure 5 — Modèle P3 importé et validé (0 erreur) dans Bonita Studio.", 5),
-        img_xml("rIdImg6", 5600000, 3050000, "Figure 6 — Exécution en direct de la tâche d'accueil dans Bonita User Application (Portal).", 6),
-        h_xml("7. Gestion du projet sous Trello / Jira et répartition des tâches"),
+        p_xml("Les diagrammes As-Is et To-Be ont été modélisés au standard BPMN 2.0 sous Bizagi Modeler, puis importés et rendus exécutables dans Bonita Studio : création et déploiement du BDM (DemandeRDV), mappage des acteurs ACME sur les Lanes, écriture des conditions Groovy sur les passerelles XOR et exécution/validation dans Bonita User Application (Portal)."),
+        img_xml("rIdImg6", 5600000, 3150000, "Figure 6 — Modèle P1 importé et validé dans Bizagi Modeler.", 6),
+        img_xml("rIdImg7", 5600000, 3150000, "Figure 7 — Modèle P3 importé et validé (0 erreur) dans Bonita Studio.", 7),
+        img_xml("rIdImg8", 5600000, 3050000, "Figure 8 — Exécution complète des 3 tâches de P3 dans Bonita Portal (Done tasks : 3/3).", 8),
+        h_xml("7. Gestion du projet sous Trello et répartition des tâches"),
         table_xml(
             ["Membre", "Rôle", "Contributions"],
             [
-                ["Membre 1", "Chef de projet / Analyste SI", "SIPOC, IGOE, découpage systémique, critique As-Is, suivi Trello/Jira, rapport (Vidéo Partie 1)"],
+                ["Membre 1", "Chef de projet / Analyste SI", "SIPOC, IGOE, découpage systémique, critique As-Is, suivi Trello, rapport (Vidéo Partie 1)"],
                 ["Membre 2", "Modélisateur BPMN & QA", "Token & Arity Analysis, schémas BPMN 2.0 sous Bizagi, validation T1–T5 (Vidéo Partie 2)"],
                 ["Membre 3", "Intégrateur Bonita BPMS", "Import Bonita Studio, BDM DemandeRDV, mapping acteurs, Groovy et démo Bonita Portal (Vidéo Partie 3)"],
             ],
         ),
-        img_xml("rIdImg7", 5800000, 2470000, "Figure 7 — Tableau Kanban de suivi des tâches (Trello / Jira).", 7),
+        img_xml("rIdImg9", 5600000, 2900000, "Figure 9 — Tableau Kanban réel sous Trello (4 phases, 10 cartes).", 9),
+        img_xml("rIdImg10", 5600000, 2100000, "Figure 10 — Vue Tableau Trello confirmant l'achèvement des tâches.", 10),
         h_xml("8. Ressources IA utilisées (Section 8 du cahier des charges)"),
         table_xml(
             ["Problème", "Outil IA", "Utilité apportée", "Raison du choix & vérification"],

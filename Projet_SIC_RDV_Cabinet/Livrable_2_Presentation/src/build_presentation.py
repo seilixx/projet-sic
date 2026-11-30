@@ -62,8 +62,8 @@ def build_slides_html() -> str:
     img_p2 = path_uri(os.path.join(SCHEMAS_DIR, "02_To_Be_Rappel_Annulation_Report_RDV.png"))
     img_p3 = path_uri(os.path.join(SCHEMAS_DIR, "03_To_Be_Accueil_Consultation_Cloture.png"))
     img_bonita_studio = path_uri(os.path.join(BONITA_DIR, "bonita_studio_p3.png"))
-    img_bonita_portal = path_uri(os.path.join(BONITA_DIR, "bonita_portal_test.png"))
-    img_kanban = path_uri(os.path.join(GEST_DIR, "suivi_projet_kanban.png"))
+    img_bonita_portal = path_uri(os.path.join(BONITA_DIR, "bonita_done_tasks.png"))
+    img_kanban = path_uri(os.path.join(GEST_DIR, "trello_kanban.jpg"))
 
     return f"""<!DOCTYPE html>
 <html lang="fr">
@@ -346,8 +346,8 @@ def build_pptx(pptx_path: str) -> None:
         ("rIdImg3", os.path.join(SCHEMAS_DIR, "02_To_Be_Rappel_Annulation_Report_RDV.png")),
         ("rIdImg4", os.path.join(SCHEMAS_DIR, "03_To_Be_Accueil_Consultation_Cloture.png")),
         ("rIdImg5", os.path.join(BONITA_DIR, "bonita_studio_p3.png")),
-        ("rIdImg6", os.path.join(BONITA_DIR, "bonita_portal_test.png")),
-        ("rIdImg7", os.path.join(GEST_DIR, "suivi_projet_kanban.png")),
+        ("rIdImg6", os.path.join(BONITA_DIR, "bonita_done_tasks.png")),
+        ("rIdImg7", os.path.join(GEST_DIR, "trello_kanban.jpg")),
     ]
 
     def txt_box(sid: int, name: str, x: int, y: int, cx: int, cy: int, paragraphs: list[tuple[str, int, bool, str]], fill_hex: str | None = None) -> str:
