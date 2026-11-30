@@ -36,7 +36,7 @@ def build_html() -> str:
     img_bonita_studio = path_uri(os.path.join(BONITA_DIR, "bonita_studio_p3.png"))
     img_bonita_done = path_uri(os.path.join(BONITA_DIR, "bonita_done_tasks.png"))
     img_trello_board = path_uri(os.path.join(GEST_DIR, "trello_kanban.jpg"))
-    img_trello_table = path_uri(os.path.join(GEST_DIR, "trello_tableau.png"))
+    img_trello_table = path_uri(os.path.join(GEST_DIR, "trello_tableau.jpg"))
 
     return f"""<!DOCTYPE html>
 <html lang="fr">
@@ -567,7 +567,7 @@ def build_docx(docx_path: str) -> None:
         ("rIdImg6", os.path.join(BONITA_DIR, "bonita_studio_p3.png"), 5600000, 3150000),
         ("rIdImg7", os.path.join(BONITA_DIR, "bonita_done_tasks.png"), 5600000, 3050000),
         ("rIdImg8", os.path.join(GEST_DIR, "trello_kanban.jpg"), 5600000, 2900000),
-        ("rIdImg9", os.path.join(GEST_DIR, "trello_tableau.png"), 5600000, 2100000),
+        ("rIdImg9", os.path.join(GEST_DIR, "trello_tableau.jpg"), 5600000, 2900000),
     ]
 
     def p_xml(text: str, bold: bool = False, size: int = 21, color: str = "1E293B", space_after: int = 120, align: str = "both") -> str:
@@ -700,6 +700,7 @@ def build_docx(docx_path: str) -> None:
         '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships"/>'
         '<Default Extension="xml" ContentType="application/xml"/>'
         '<Default Extension="png" ContentType="image/png"/>'
+        '<Default Extension="jpg" ContentType="image/jpeg"/>'
         '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>'
         "</Types>"
     )
@@ -710,8 +711,8 @@ def build_docx(docx_path: str) -> None:
         "</Relationships>"
     )
     doc_rels_items = "".join(
-        f'<Relationship Id="{rid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/img{idx}.png"/>'
-        for idx, (rid, _, _, _) in enumerate(images, 1)
+        f'<Relationship Id="{rid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/img{idx}{os.path.splitext(ipath)[1].lower()}"/>'
+        for idx, (rid, ipath, _, _) in enumerate(images, 1)
     )
     doc_rels = (
         '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
@@ -724,7 +725,8 @@ def build_docx(docx_path: str) -> None:
         z.writestr("word/_rels/document.xml.rels", doc_rels)
         z.writestr("word/document.xml", document_xml)
         for idx, (_, img_path, _, _) in enumerate(images, 1):
-            z.write(img_path, f"word/media/img{idx}.png")
+            ext = os.path.splitext(img_path)[1].lower()
+            z.write(img_path, f"word/media/img{idx}{ext}")
 
 
 def main():

@@ -50,7 +50,7 @@
 ## 4. Gestion du Mini-Projet (Trello)
 
 - [x] Découpage du projet en 10 tâches sur 4 phases réparties entre 3 membres (`gestion_projet/tableau_taches_kanban.csv`)
-- [x] Création du vrai tableau Kanban sous **Trello** (`Mini-Projet-SIC`) avec les 10 cartes `[SIC-01]` à `[SIC-10]` marquées terminées (`trello_kanban.jpg` & `trello_tableau.png`, intégrées dans le rapport)
+- [x] Création du vrai tableau Kanban sous **Trello** (`Mini-Projet-SIC`) avec les 10 cartes `[SIC-01]` à `[SIC-10]` assignées aux membres et marquées terminées (`trello_kanban.jpg` & `trello_tableau.jpg`, intégrées dans le rapport)
 - [ ] Garder le tableau Trello ouvert dans un onglet pour la fin de la démonstration vidéo
 
 ---
