@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 540" width="1220" height="540" style="background:#FFFFFF">
+<defs>
+  <marker id="arrow-seq" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#1E293B"/>
+  </marker>
+  <marker id="arrow-msg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#FFFFFF" stroke="#0369A1" stroke-width="1.4"/>
+  </marker>
+  <marker id="circle-msg" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6">
+    <circle cx="5" cy="5" r="3.5" fill="#FFFFFF" stroke="#0369A1" stroke-width="1.5"/>
+  </marker>
+</defs>
+<text x="20" y="26" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">Cartographie « As-Is » — Gestion actuelle (manuelle) des rendez-vous au cabinet</text>
+<text x="20" y="43" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">Situation initiale : appels téléphoniques, registre papier, aucune automatisation de rappel ni liste d&#x27;attente</text>
+<rect x="20" y="60" width="1180" height="72" fill="#FFFFFF" stroke="#334155" stroke-width="1.8"/>
+<rect x="20" y="60" width="32" height="72" fill="#EBF2FA" stroke="#334155" stroke-width="1.8"/>
+<text x="40" y="96.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#334155" transform="rotate(-90 40 96.0)">Patient</text>
+<text x="626.0" y="100.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-style="italic" fill="#475569">Patient (appels téléphoniques / déplacement physique au cabinet)</text>
+<rect x="20" y="152" width="1180" height="356" fill="#FFFFFF" stroke="#334155" stroke-width="1.8"/>
+<rect x="20" y="152" width="32" height="356" fill="#EBF2FA" stroke="#334155" stroke-width="1.8"/>
+<text x="40" y="330.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#334155" transform="rotate(-90 40 330.0)">Cabinet Médical (Existant)</text>
+<rect x="52" y="152" width="1148" height="220" fill="none" stroke="#94A3B8" stroke-width="1.1"/>
+<rect x="52" y="152" width="28" height="220" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.1"/>
+<text x="70" y="262.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" transform="rotate(-90 70 262.0)">Secrétaire Médicale</text>
+<rect x="52" y="372" width="1148" height="136" fill="none" stroke="#94A3B8" stroke-width="1.1"/>
+<rect x="52" y="372" width="28" height="136" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.1"/>
+<text x="70" y="440.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" transform="rotate(-90 70 440.0)">Médecin</text>
+<path d="M 118,132 L 118,215" fill="none" stroke="#0369A1" stroke-width="1.5" stroke-dasharray="6 4" marker-start="url(#circle-msg)" marker-end="url(#arrow-msg)"/>
+<rect x="115" y="136" width="86" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.88"/>
+<text x="158" y="146" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#0369A1">Appel patient</text>
+<path d="M 896,203 L 896,132" fill="none" stroke="#0369A1" stroke-width="1.5" stroke-dasharray="6 4" marker-start="url(#circle-msg)" marker-end="url(#arrow-msg)"/>
+<rect x="890" y="136" width="116" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.88"/>
+<text x="948" y="146" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#0369A1">Confirmation orale</text>
+<path d="M 136,233 L 170,233" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#arrow-seq)"/>
+<path d="M 286,233 L 318,233" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#arrow-seq)"/>
+<path d="M 430,233 L 462,233" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#arrow-seq)"/>
+<path d="M 502,233 L 544,233" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#arrow-seq)"/>
+<rect x="509" y="214" width="26" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.88"/>
+<text x="522" y="224" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#0F172A">Oui</text>
+<path d="M 482,253 L 482,295" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#arrow-seq)"/>
+<rect x="485" y="266" width="26" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.88"/>
+<text x="498" y="276" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#0F172A">Non</text>
+<path d="M 424,323 L 374,323 L 374,263" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#arrow-seq)"/>
+<path d="M 662,233 L 692,233" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#arrow-seq)"/>
+<path d="M 810,233 L 838,233" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#arrow-seq)"/>
+<path d="M 954,233 L 982,233" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#arrow-seq)"/>
+<path d="M 1034,263 L 1034,298" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#arrow-seq)"/>
+<path d="M 1054,318 L 1125,318" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#arrow-seq)"/>
+<rect x="1066" y="299" width="44" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.88"/>
+<text x="1088" y="309" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#0F172A">Absent</text>
+<path d="M 1034,338 L 1034,402" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#arrow-seq)"/>
+<rect x="1037" y="356" width="50" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.88"/>
+<text x="1062" y="366" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#0F172A">Présent</text>
+<path d="M 968,432 L 932,432" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#arrow-seq)"/>
+<path d="M 800,432 L 746,432" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#arrow-seq)"/>
+<path d="M 750,263 L 750,298" fill="none" stroke="#64748B" stroke-width="1.3" stroke-dasharray="2.5 3.5"/>
+<circle cx="118.0" cy="233.0" r="18.0" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<g stroke="#059669" fill="none" stroke-width="1.3"><rect x="111.0" y="228.0" width="14" height="10" rx="1"/><path d="M111.0,228.0 L118.0,233.8 L125.0,228.0" fill="none" stroke="#059669"/></g>
+<text x="118.0" y="264" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#0F172A">Appel reçu</text>
+<rect x="170" y="203" width="116" height="60" rx="8" ry="8" fill="#FFFBEB" stroke="#B45309" stroke-width="1.6"/>
+<g stroke="#B45309" fill="none" stroke-width="1.15"><path d="M178,215 L178,212.5 M180.5,215 L180.5,210.5 M183,215 L183,210.5 M185.5,215 L185.5,212 M178,215 C178,218.5 186.5,218.5 186.5,215 L186.5,213.5"/></g>
+<text x="228.0" y="225.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Répondre au</text>
+<text x="228.0" y="238.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">téléphone et</text>
+<text x="228.0" y="251.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">noter motif</text>
+<rect x="318" y="203" width="112" height="60" rx="8" ry="8" fill="#FFFBEB" stroke="#B45309" stroke-width="1.6"/>
+<g stroke="#B45309" fill="none" stroke-width="1.15"><path d="M326,215 L326,212.5 M328.5,215 L328.5,210.5 M331,215 L331,210.5 M333.5,215 L333.5,212 M326,215 C326,218.5 334.5,218.5 334.5,215 L334.5,213.5"/></g>
+<text x="374.0" y="231.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Consulter le</text>
+<text x="374.0" y="244.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">registre papier</text>
+<polygon points="482.0,213 502,233.0 482.0,253 462,233.0" fill="#FEFCE8" stroke="#CA8A04" stroke-width="1.8"/>
+<g stroke="#92400E" stroke-width="2.4" stroke-linecap="round"><line x1="476.0" y1="227.0" x2="488.0" y2="239.0"/><line x1="488.0" y1="227.0" x2="476.0" y2="239.0"/></g>
+<text x="482.0" y="266" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#0F172A">Créneau libre ?</text>
+<rect x="424" y="295" width="116" height="56" rx="8" ry="8" fill="#FFFBEB" stroke="#B45309" stroke-width="1.6"/>
+<g stroke="#B45309" fill="none" stroke-width="1.15"><path d="M432,307 L432,304.5 M434.5,307 L434.5,302.5 M437,307 L437,302.5 M439.5,307 L439.5,304 M432,307 C432,310.5 440.5,310.5 440.5,307 L440.5,305.5"/></g>
+<text x="482.0" y="321.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Négocier autre</text>
+<text x="482.0" y="334.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">date par oral</text>
+<rect x="544" y="203" width="118" height="60" rx="8" ry="8" fill="#FFFBEB" stroke="#B45309" stroke-width="1.6"/>
+<g stroke="#B45309" fill="none" stroke-width="1.15"><path d="M552,215 L552,212.5 M554.5,215 L554.5,210.5 M557,215 L557,210.5 M559.5,215 L559.5,212 M552,215 C552,218.5 560.5,218.5 560.5,215 L560.5,213.5"/></g>
+<text x="603.0" y="225.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Noter</text>
+<text x="603.0" y="238.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">provisoirement</text>
+<text x="603.0" y="251.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">(risque bruit)</text>
+<rect x="692" y="203" width="118" height="60" rx="8" ry="8" fill="#FFFBEB" stroke="#B45309" stroke-width="1.6"/>
+<g stroke="#B45309" fill="none" stroke-width="1.15"><path d="M700,215 L700,212.5 M702.5,215 L702.5,210.5 M705,215 L705,210.5 M707.5,215 L707.5,212 M700,215 C700,218.5 708.5,218.5 708.5,215 L708.5,213.5"/></g>
+<text x="751.0" y="225.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Reporter sur</text>
+<text x="751.0" y="238.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">cahier (risque</text>
+<text x="751.0" y="251.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">doublon)</text>
+<rect x="838" y="203" width="116" height="60" rx="8" ry="8" fill="#FFFBEB" stroke="#B45309" stroke-width="1.6"/>
+<g stroke="#B45309" fill="none" stroke-width="1.15"><path d="M846,215 L846,212.5 M848.5,215 L848.5,210.5 M851,215 L851,210.5 M853.5,215 L853.5,212 M846,215 C846,218.5 854.5,218.5 854.5,215 L854.5,213.5"/></g>
+<text x="896.0" y="225.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Confirmer</text>
+<text x="896.0" y="238.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">oralement sans</text>
+<text x="896.0" y="251.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">rappel J-1</text>
+<rect x="982" y="203" width="104" height="60" rx="8" ry="8" fill="#FFFBEB" stroke="#B45309" stroke-width="1.6"/>
+<g stroke="#B45309" fill="none" stroke-width="1.15"><path d="M990,215 L990,212.5 M992.5,215 L992.5,210.5 M995,215 L995,210.5 M997.5,215 L997.5,212 M990,215 C990,218.5 998.5,218.5 998.5,215 L998.5,213.5"/></g>
+<text x="1034.0" y="231.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Attendre arrivée</text>
+<text x="1034.0" y="244.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">le jour J</text>
+<polygon points="1034.0,298 1054,318.0 1034.0,338 1014,318.0" fill="#FEFCE8" stroke="#CA8A04" stroke-width="1.8"/>
+<g stroke="#92400E" stroke-width="2.4" stroke-linecap="round"><line x1="1028.0" y1="312.0" x2="1040.0" y2="324.0"/><line x1="1040.0" y1="312.0" x2="1028.0" y2="324.0"/></g>
+<text x="985" y="322" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#0F172A">Présent ?</text>
+<circle cx="1143.0" cy="318.0" r="18.0" fill="#FEF2F2" stroke="#DC2626" stroke-width="3.2"/>
+<text x="1143.0" y="349" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#0F172A">Créneau perdu</text>
+<text x="1143.0" y="361" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#0F172A">(No-show)</text>
+<path d="M730,298 L760,298 L770,308 L770,346 L730,346 Z" fill="#F1F5F9" stroke="#475569" stroke-width="1.4"/>
+<path d="M760,298 L760,308 L770,308" fill="none" stroke="#475569" stroke-width="1.2"/>
+<text x="750.0" y="358" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#475569">Registre</text>
+<text x="750.0" y="369" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#475569">papier /</text>
+<text x="750.0" y="380" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#475569">Post-it</text>
+<rect x="968" y="402" width="132" height="60" rx="8" ry="8" fill="#FFFBEB" stroke="#B45309" stroke-width="1.6"/>
+<g stroke="#B45309" fill="none" stroke-width="1.15"><path d="M976,414 L976,411.5 M978.5,414 L978.5,409.5 M981,414 L981,409.5 M983.5,414 L983.5,411 M976,414 C976,417.5 984.5,417.5 984.5,414 L984.5,412.5"/></g>
+<text x="1034.0" y="424.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Réaliser la</text>
+<text x="1034.0" y="437.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">consultation</text>
+<text x="1034.0" y="450.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">(dossier papier)</text>
+<rect x="800" y="402" width="132" height="60" rx="8" ry="8" fill="#FFFBEB" stroke="#B45309" stroke-width="1.6"/>
+<g stroke="#B45309" fill="none" stroke-width="1.15"><path d="M808,414 L808,411.5 M810.5,414 L810.5,409.5 M813,414 L813,409.5 M815.5,414 L815.5,411 M808,414 C808,417.5 816.5,417.5 816.5,414 L816.5,412.5"/></g>
+<text x="866.0" y="424.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Rédiger</text>
+<text x="866.0" y="437.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">ordonnance /</text>
+<text x="866.0" y="450.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">prochain RDV</text>
+<circle cx="728.0" cy="432.0" r="18.0" fill="#FEF2F2" stroke="#DC2626" stroke-width="3.2"/>
+<text x="728.0" y="463" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#0F172A">Visite terminée</text>
+<text x="1204" y="526" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#475569">Notation BPMN 2.0 conforme au guide USTHB — Trait plein : Flux de séquence | Pointillés : Flux de message | Doubles cercles : Événements intermédiaires</text>
+</svg>

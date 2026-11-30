@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_00_As_Is_Gestion_RDV_Papier" targetNamespace="http://usthb.dz/sic/cabinet-medical" exporter="SIC-BPMN-Generator" exporterVersion="2.0">
+  <bpmn:collaboration id="Collab_00_As_Is_Gestion_RDV_Papier">
+    <bpmn:participant id="Pool_Patient_AsIs" name="Patient" />
+    <bpmn:participant id="Pool_Cabinet_AsIs" name="Cabinet Médical (Existant)" processRef="Process_Pool_Cabinet_AsIs" />
+    <bpmn:messageFlow id="e_as_m1" sourceRef="Pool_Patient_AsIs" targetRef="as_start" name="Appel patient" />
+    <bpmn:messageFlow id="e_as_m2" sourceRef="as_confirmer_tel" targetRef="Pool_Patient_AsIs" name="Confirmation orale" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_Pool_Cabinet_AsIs" isExecutable="true">
+    <bpmn:laneSet id="LaneSet_Pool_Cabinet_AsIs">
+      <bpmn:lane id="Lane_Secretaire_AsIs" name="Secrétaire Médicale">
+        <bpmn:flowNodeRef>as_start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>as_rec_appel</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>as_verif_cahier</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>as_gw_libre</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>as_proposer_autre</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>as_noter_postit</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>as_reporter_registre</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>as_confirmer_tel</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>as_accueil_j</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>as_gw_present</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>as_perte_creneau</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Medecin_AsIs" name="Médecin">
+        <bpmn:flowNodeRef>as_consulter</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>as_noter_suivi</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>as_end_ok</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:manualTask id="as_confirmer_tel" name="Confirmer oralement sans rappel J-1" />
+    <bpmn:manualTask id="as_verif_cahier" name="Consulter le registre papier" />
+    <bpmn:exclusiveGateway id="as_gw_libre" name="Créneau libre ?" />
+    <bpmn:endEvent id="as_perte_creneau" name="Créneau perdu (No-show)" />
+    <bpmn:manualTask id="as_reporter_registre" name="Reporter sur cahier (risque doublon)" />
+    <bpmn:manualTask id="as_noter_postit" name="Noter provisoirement (risque bruit)" />
+    <bpmn:startEvent id="as_start" name="Appel reçu">
+      <bpmn:messageEventDefinition id="MsgDef_as_start" />
+    </bpmn:startEvent>
+    <bpmn:manualTask id="as_accueil_j" name="Attendre arrivée le jour J" />
+    <bpmn:manualTask id="as_consulter" name="Réaliser la consultation (dossier papier)" />
+    <bpmn:endEvent id="as_end_ok" name="Visite terminée" />
+    <bpmn:manualTask id="as_noter_suivi" name="Rédiger ordonnance / prochain RDV" />
+    <bpmn:exclusiveGateway id="as_gw_present" name="Présent ?" />
+    <bpmn:manualTask id="as_rec_appel" name="Répondre au téléphone et noter motif" />
+    <bpmn:manualTask id="as_proposer_autre" name="Négocier autre date par oral" />
+    <bpmn:sequenceFlow id="e_as_1" sourceRef="as_start" targetRef="as_rec_appel" />
+    <bpmn:sequenceFlow id="e_as_2" sourceRef="as_rec_appel" targetRef="as_verif_cahier" />
+    <bpmn:sequenceFlow id="e_as_3" sourceRef="as_verif_cahier" targetRef="as_gw_libre" />
+    <bpmn:sequenceFlow id="e_as_4" sourceRef="as_gw_libre" targetRef="as_noter_postit" name="Oui" />
+    <bpmn:sequenceFlow id="e_as_5" sourceRef="as_gw_libre" targetRef="as_proposer_autre" name="Non" />
+    <bpmn:sequenceFlow id="e_as_6" sourceRef="as_proposer_autre" targetRef="as_verif_cahier" />
+    <bpmn:sequenceFlow id="e_as_7" sourceRef="as_noter_postit" targetRef="as_reporter_registre" />
+    <bpmn:sequenceFlow id="e_as_8" sourceRef="as_reporter_registre" targetRef="as_confirmer_tel" />
+    <bpmn:sequenceFlow id="e_as_9" sourceRef="as_confirmer_tel" targetRef="as_accueil_j" />
+    <bpmn:sequenceFlow id="e_as_10" sourceRef="as_accueil_j" targetRef="as_gw_present" />
+    <bpmn:sequenceFlow id="e_as_11" sourceRef="as_gw_present" targetRef="as_perte_creneau" name="Absent" />
+    <bpmn:sequenceFlow id="e_as_12" sourceRef="as_gw_present" targetRef="as_consulter" name="Présent" />
+    <bpmn:sequenceFlow id="e_as_13" sourceRef="as_consulter" targetRef="as_noter_suivi" />
+    <bpmn:sequenceFlow id="e_as_14" sourceRef="as_noter_suivi" targetRef="as_end_ok" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_00_As_Is_Gestion_RDV_Papier">
+    <bpmndi:BPMNPlane id="Plane_00_As_Is_Gestion_RDV_Papier" bpmnElement="Collab_00_As_Is_Gestion_RDV_Papier">
+      <bpmndi:BPMNShape id="Shape_Pool_Patient_AsIs" bpmnElement="Pool_Patient_AsIs" isHorizontal="true">
+        <dc:Bounds x="20" y="60" width="1180" height="72" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Pool_Cabinet_AsIs" bpmnElement="Pool_Cabinet_AsIs" isHorizontal="true">
+        <dc:Bounds x="20" y="152" width="1180" height="356" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Secretaire_AsIs" bpmnElement="Lane_Secretaire_AsIs" isHorizontal="true">
+        <dc:Bounds x="52" y="152" width="1148" height="220" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Medecin_AsIs" bpmnElement="Lane_Medecin_AsIs" isHorizontal="true">
+        <dc:Bounds x="52" y="372" width="1148" height="136" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_as_start" bpmnElement="as_start">
+        <dc:Bounds x="100" y="215" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_as_rec_appel" bpmnElement="as_rec_appel">
+        <dc:Bounds x="170" y="203" width="116" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_as_verif_cahier" bpmnElement="as_verif_cahier">
+        <dc:Bounds x="318" y="203" width="112" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_as_gw_libre" bpmnElement="as_gw_libre">
+        <dc:Bounds x="462" y="213" width="40" height="40" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_as_proposer_autre" bpmnElement="as_proposer_autre">
+        <dc:Bounds x="424" y="295" width="116" height="56" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_as_noter_postit" bpmnElement="as_noter_postit">
+        <dc:Bounds x="544" y="203" width="118" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_as_reporter_registre" bpmnElement="as_reporter_registre">
+        <dc:Bounds x="692" y="203" width="118" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_as_confirmer_tel" bpmnElement="as_confirmer_tel">
+        <dc:Bounds x="838" y="203" width="116" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_as_accueil_j" bpmnElement="as_accueil_j">
+        <dc:Bounds x="982" y="203" width="104" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_as_gw_present" bpmnElement="as_gw_present">
+        <dc:Bounds x="1014" y="298" width="40" height="40" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_as_perte_creneau" bpmnElement="as_perte_creneau">
+        <dc:Bounds x="1125" y="300" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_as_consulter" bpmnElement="as_consulter">
+        <dc:Bounds x="968" y="402" width="132" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_as_noter_suivi" bpmnElement="as_noter_suivi">
+        <dc:Bounds x="800" y="402" width="132" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_as_end_ok" bpmnElement="as_end_ok">
+        <dc:Bounds x="710" y="414" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_e_as_m1" bpmnElement="e_as_m1">
+        <di:waypoint x="118" y="132" />
+        <di:waypoint x="118" y="215" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_e_as_m2" bpmnElement="e_as_m2">
+        <di:waypoint x="896" y="203" />
+        <di:waypoint x="896" y="132" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_e_as_1" bpmnElement="e_as_1">
+        <di:waypoint x="136" y="233" />
+        <di:waypoint x="170" y="233" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_e_as_2" bpmnElement="e_as_2">
+        <di:waypoint x="286" y="233" />
+        <di:waypoint x="318" y="233" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_e_as_3" bpmnElement="e_as_3">
+        <di:waypoint x="430" y="233" />
+        <di:waypoint x="462" y="233" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_e_as_4" bpmnElement="e_as_4">
+        <di:waypoint x="502" y="233" />
+        <di:waypoint x="544" y="233" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_e_as_5" bpmnElement="e_as_5">
+        <di:waypoint x="482" y="253" />
+        <di:waypoint x="482" y="295" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_e_as_6" bpmnElement="e_as_6">
+        <di:waypoint x="424" y="323" />
+        <di:waypoint x="374" y="323" />
+        <di:waypoint x="374" y="263" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_e_as_7" bpmnElement="e_as_7">
+        <di:waypoint x="662" y="233" />
+        <di:waypoint x="692" y="233" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_e_as_8" bpmnElement="e_as_8">
+        <di:waypoint x="810" y="233" />
+        <di:waypoint x="838" y="233" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_e_as_9" bpmnElement="e_as_9">
+        <di:waypoint x="954" y="233" />
+        <di:waypoint x="982" y="233" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_e_as_10" bpmnElement="e_as_10">
+        <di:waypoint x="1034" y="263" />
+        <di:waypoint x="1034" y="298" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_e_as_11" bpmnElement="e_as_11">
+        <di:waypoint x="1054" y="318" />
+        <di:waypoint x="1125" y="318" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_e_as_12" bpmnElement="e_as_12">
+        <di:waypoint x="1034" y="338" />
+        <di:waypoint x="1034" y="402" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_e_as_13" bpmnElement="e_as_13">
+        <di:waypoint x="968" y="432" />
+        <di:waypoint x="932" y="432" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_e_as_14" bpmnElement="e_as_14">
+        <di:waypoint x="800" y="432" />
+        <di:waypoint x="746" y="432" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

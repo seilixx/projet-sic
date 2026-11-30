@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_03_To_Be_Accueil_Consultation_Cloture" targetNamespace="http://usthb.dz/sic/cabinet-medical" exporter="SIC-BPMN-Generator" exporterVersion="2.0">
+  <bpmn:collaboration id="Collab_03_To_Be_Accueil_Consultation_Cloture">
+    <bpmn:participant id="Pool_Patient_P3" name="Patient" />
+    <bpmn:participant id="Pool_Cabinet_P3" name="Cabinet Médical (BPMS)" processRef="Process_Pool_Cabinet_P3" />
+    <bpmn:messageFlow id="e3_m1" sourceRef="Pool_Patient_P3" targetRef="p3_user_checkin" name="Arrivée physique" />
+    <bpmn:messageFlow id="e3_m2" sourceRef="p3_send_bilan" targetRef="Pool_Patient_P3" name="Récapitulatif / Ordonnance" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_Pool_Cabinet_P3" isExecutable="true">
+    <bpmn:laneSet id="LaneSet_Pool_Cabinet_P3">
+      <bpmn:lane id="Lane_Secretaire_P3" name="Secrétaire Médicale">
+        <bpmn:flowNodeRef>p3_start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>p3_gw_arr</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>p3_user_checkin</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>p3_srv_noshow</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>p3_end_noshow</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Medecin_P3" name="Médecin">
+        <bpmn:flowNodeRef>p3_med_consult</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>p3_med_notes</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>p3_gw_suivi</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>p3_med_next</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_BPMS_P3" name="Système BPMS / SIAD">
+        <bpmn:flowNodeRef>p3_gw_par</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>p3_srv_siad</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>p3_send_bilan</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>p3_gw_join</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>p3_end_ok</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:parallelGateway id="p3_gw_par" name="Clôture parallèle" />
+    <bpmn:serviceTask id="p3_srv_noshow" name="Marquer No-Show &amp; MAJ compteur absence" />
+    <bpmn:exclusiveGateway id="p3_gw_suivi" name="RDV contrôle ?" />
+    <bpmn:userTask id="p3_user_checkin" name="Enregistrer arrivée &amp; orienter salle d'attente" />
+    <bpmn:endEvent id="p3_end_ok" name="Consultation clôturée" />
+    <bpmn:sendTask id="p3_send_bilan" name="Envoyer récapitulatif patient" />
+    <bpmn:exclusiveGateway id="p3_gw_arr" name="Patient arrivé (&lt;15min) ?" />
+    <bpmn:manualTask id="p3_med_consult" name="Réaliser la consultation médicale" />
+    <bpmn:serviceTask id="p3_med_next" name="Pré-planifier RDV de suivi (appel P1)" />
+    <bpmn:parallelGateway id="p3_gw_join" name="" />
+    <bpmn:scriptTask id="p3_srv_siad" name="Calculer KPIs SIAD (durée, remplissage)" />
+    <bpmn:userTask id="p3_med_notes" name="Saisir synthèse &amp; clôturer acte" />
+    <bpmn:endEvent id="p3_end_noshow" name="Clôture absence">
+      <bpmn:terminateEventDefinition id="TermDef_p3_end_noshow" />
+    </bpmn:endEvent>
+    <bpmn:startEvent id="p3_start" name="Heure du RDV" />
+    <bpmn:sequenceFlow id="e3_1" sourceRef="p3_start" targetRef="p3_gw_arr" />
+    <bpmn:sequenceFlow id="e3_2" sourceRef="p3_gw_arr" targetRef="p3_user_checkin" name="Présent" />
+    <bpmn:sequenceFlow id="e3_3" sourceRef="p3_gw_arr" targetRef="p3_srv_noshow" name="Absent &gt;15min" />
+    <bpmn:sequenceFlow id="e3_4" sourceRef="p3_srv_noshow" targetRef="p3_end_noshow" />
+    <bpmn:sequenceFlow id="e3_5" sourceRef="p3_user_checkin" targetRef="p3_med_consult" />
+    <bpmn:sequenceFlow id="e3_6" sourceRef="p3_med_consult" targetRef="p3_med_notes" />
+    <bpmn:sequenceFlow id="e3_7" sourceRef="p3_med_notes" targetRef="p3_gw_suivi" />
+    <bpmn:sequenceFlow id="e3_8" sourceRef="p3_gw_suivi" targetRef="p3_med_next" name="Oui" />
+    <bpmn:sequenceFlow id="e3_9" sourceRef="p3_gw_suivi" targetRef="p3_gw_par" name="Non" />
+    <bpmn:sequenceFlow id="e3_10" sourceRef="p3_med_next" targetRef="p3_gw_par" />
+    <bpmn:sequenceFlow id="e3_11" sourceRef="p3_gw_par" targetRef="p3_srv_siad" />
+    <bpmn:sequenceFlow id="e3_12" sourceRef="p3_gw_par" targetRef="p3_send_bilan" />
+    <bpmn:sequenceFlow id="e3_13" sourceRef="p3_srv_siad" targetRef="p3_gw_join" />
+    <bpmn:sequenceFlow id="e3_14" sourceRef="p3_send_bilan" targetRef="p3_gw_join" />
+    <bpmn:sequenceFlow id="e3_15" sourceRef="p3_gw_join" targetRef="p3_end_ok" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_03_To_Be_Accueil_Consultation_Cloture">
+    <bpmndi:BPMNPlane id="Plane_03_To_Be_Accueil_Consultation_Cloture" bpmnElement="Collab_03_To_Be_Accueil_Consultation_Cloture">
+      <bpmndi:BPMNShape id="Shape_Pool_Patient_P3" bpmnElement="Pool_Patient_P3" isHorizontal="true">
+        <dc:Bounds x="20" y="60" width="1200" height="72" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Pool_Cabinet_P3" bpmnElement="Pool_Cabinet_P3" isHorizontal="true">
+        <dc:Bounds x="20" y="152" width="1200" height="430" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Secretaire_P3" bpmnElement="Lane_Secretaire_P3" isHorizontal="true">
+        <dc:Bounds x="52" y="152" width="1168" height="140" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Medecin_P3" bpmnElement="Lane_Medecin_P3" isHorizontal="true">
+        <dc:Bounds x="52" y="292" width="1168" height="145" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_BPMS_P3" bpmnElement="Lane_BPMS_P3" isHorizontal="true">
+        <dc:Bounds x="52" y="437" width="1168" height="145" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_p3_start" bpmnElement="p3_start">
+        <dc:Bounds x="95" y="202" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_p3_gw_arr" bpmnElement="p3_gw_arr">
+        <dc:Bounds x="180" y="200" width="40" height="40" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_p3_user_checkin" bpmnElement="p3_user_checkin">
+        <dc:Bounds x="285" y="190" width="165" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_p3_srv_noshow" bpmnElement="p3_srv_noshow">
+        <dc:Bounds x="540" y="180" width="165" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_p3_end_noshow" bpmnElement="p3_end_noshow">
+        <dc:Bounds x="780" y="192" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_p3_med_consult" bpmnElement="p3_med_consult">
+        <dc:Bounds x="285" y="334" width="165" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_p3_med_notes" bpmnElement="p3_med_notes">
+        <dc:Bounds x="500" y="334" width="156" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_p3_gw_suivi" bpmnElement="p3_gw_suivi">
+        <dc:Bounds x="700" y="344" width="40" height="40" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_p3_med_next" bpmnElement="p3_med_next">
+        <dc:Bounds x="790" y="334" width="168" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_p3_gw_par" bpmnElement="p3_gw_par">
+        <dc:Bounds x="698" y="488" width="40" height="40" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_p3_srv_siad" bpmnElement="p3_srv_siad">
+        <dc:Bounds x="790" y="448" width="168" height="54" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_p3_send_bilan" bpmnElement="p3_send_bilan">
+        <dc:Bounds x="790" y="514" width="168" height="52" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_p3_gw_join" bpmnElement="p3_gw_join">
+        <dc:Bounds x="1005" y="488" width="40" height="40" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_p3_end_ok" bpmnElement="p3_end_ok">
+        <dc:Bounds x="1105" y="490" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_e3_m1" bpmnElement="e3_m1">
+        <di:waypoint x="367" y="132" />
+        <di:waypoint x="367" y="190" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_e3_m2" bpmnElement="e3_m2">
+        <di:waypoint x="874" y="566" />
+        <di:waypoint x="874" y="574" />
+        <di:waypoint x="1182" y="574" />
+        <di:waypoint x="1182" y="132" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_e3_1" bpmnElement="e3_1">
+        <di:waypoint x="131" y="220" />
+        <di:waypoint x="180" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_e3_2" bpmnElement="e3_2">
+        <di:waypoint x="220" y="220" />
+        <di:waypoint x="285" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_e3_3" bpmnElement="e3_3">
+        <di:waypoint x="200" y="200" />
+        <di:waypoint x="200" y="166" />
+        <di:waypoint x="622" y="166" />
+        <di:waypoint x="622" y="180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_e3_4" bpmnElement="e3_4">
+        <di:waypoint x="705" y="210" />
+        <di:waypoint x="780" y="210" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_e3_5" bpmnElement="e3_5">
+        <di:waypoint x="367" y="250" />
+        <di:waypoint x="367" y="334" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_e3_6" bpmnElement="e3_6">
+        <di:waypoint x="450" y="364" />
+        <di:waypoint x="500" y="364" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_e3_7" bpmnElement="e3_7">
+        <di:waypoint x="656" y="364" />
+        <di:waypoint x="700" y="364" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_e3_8" bpmnElement="e3_8">
+        <di:waypoint x="740" y="364" />
+        <di:waypoint x="790" y="364" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_e3_9" bpmnElement="e3_9">
+        <di:waypoint x="720" y="384" />
+        <di:waypoint x="720" y="488" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_e3_10" bpmnElement="e3_10">
+        <di:waypoint x="874" y="394" />
+        <di:waypoint x="874" y="420" />
+        <di:waypoint x="718" y="420" />
+        <di:waypoint x="718" y="488" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_e3_11" bpmnElement="e3_11">
+        <di:waypoint x="718" y="488" />
+        <di:waypoint x="718" y="475" />
+        <di:waypoint x="790" y="475" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_e3_12" bpmnElement="e3_12">
+        <di:waypoint x="718" y="528" />
+        <di:waypoint x="718" y="540" />
+        <di:waypoint x="790" y="540" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_e3_13" bpmnElement="e3_13">
+        <di:waypoint x="958" y="475" />
+        <di:waypoint x="1025" y="475" />
+        <di:waypoint x="1025" y="488" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_e3_14" bpmnElement="e3_14">
+        <di:waypoint x="958" y="540" />
+        <di:waypoint x="1025" y="540" />
+        <di:waypoint x="1025" y="528" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_e3_15" bpmnElement="e3_15">
+        <di:waypoint x="1045" y="508" />
+        <di:waypoint x="1105" y="508" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

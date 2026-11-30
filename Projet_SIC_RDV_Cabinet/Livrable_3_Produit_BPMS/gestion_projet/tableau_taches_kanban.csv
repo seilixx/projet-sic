@@ -1,0 +1,11 @@
+Task ID,Summary,Assignee,Status,Sprint / Phase,Priority,Estimated Hours,Description
+SIC-01,Cadrage métier du cabinet médical (SIPOC & IGOE & Process Scoping),Membre 1 (Chef de projet / Analyste SI),Done,Phase 1 : Analyse & Cadrage,High,4,Définir frontières du système découpage systémique (SP/SOP/SI) et grilles SIPOC/IGOE
+SIC-02,Audit de l'existant (As-Is) et critique du registre papier,Membre 1 (Chef de projet / Analyste SI),Done,Phase 1 : Analyse & Cadrage,High,3,Modéliser le fonctionnement actuel sous Bizagi Modeler et identifier les sources de bruit
+SIC-03,Décomposition des processus (Token Analysis & Arity Analysis),Membre 2 (Modélisateur BPMN),Done,Phase 1 : Analyse & Cadrage,High,3,Appliquer l'analyse des jetons et d'arité pour isoler exactement 3 processus To-Be
+SIC-04,Modélisation BPMN 2.0 As-Is et To-Be (P1 P2 P3) sous Bizagi Modeler,Membre 2 (Modélisateur BPMN),Done,Phase 2 : Modélisation BPMN,High,6,Produire les fichiers .bpmn et schémas conformes au guide BPMN2-SymbolsSummary
+SIC-05,Importation BPMN dans Bonita Studio et définition du BDM (DemandeRDV),Membre 3 (Intégrateur Bonita BPMS),Done,Phase 3 : Workflow Bonita,High,4,Importer P1 P2 P3 dans Bonita Studio et déployer le Business Data Model (bom.xml)
+SIC-06,Configuration des acteurs (ACME) et conditions Groovy sur passerelles,Membre 3 (Intégrateur Bonita BPMS),Done,Phase 3 : Workflow Bonita,High,6,Mapper les acteurs sur les Lanes configurer timers et flux par défaut
+SIC-07,Tests d'exécution des workflows dans Bonita Portal (T1 à T5),Membre 3 (Intégrateur Bonita BPMS),Done,Phase 3 : Workflow Bonita,High,5,Exécuter les scénarios nominaux exceptions non programmables No-Show et clôture parallèle
+SIC-08,Validation croisée As-Is / To-Be et vérification des cas limites,Membre 2 (Modélisateur BPMN),Done,Phase 4 : Tests & Livrables,High,3,Contrôler conformité BPMN 2.0 et captures Bonita Portal
+SIC-09,Rédaction du rapport académique (8 pages) & bilan IA,Membre 1 (Chef de projet / Analyste SI),Done,Phase 4 : Tests & Livrables,High,5,Structurer selon la méthode du cours avec captures Bonita/Trello et analyse critique
+SIC-10,Préparation slides (6 pages) et enregistrement vidéo (Bonita + Trello/Jira),Équipe complète (M1 M2 M3),In Progress,Phase 4 : Tests & Livrables,High,4,Répétition du script 5-6 min et démonstration dans Bonita Portal et Trello/Jira

@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 620" width="1240" height="620" style="background:#FFFFFF">
+<defs>
+  <marker id="arrow-seq" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#1E293B"/>
+  </marker>
+  <marker id="arrow-msg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#FFFFFF" stroke="#0369A1" stroke-width="1.4"/>
+  </marker>
+  <marker id="circle-msg" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6">
+    <circle cx="5" cy="5" r="3.5" fill="#FFFFFF" stroke="#0369A1" stroke-width="1.5"/>
+  </marker>
+</defs>
+<text x="20" y="26" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">Processus Cible 3 (To-Be) — Accueil Jour J, Consultation, Clôture et SIAD</text>
+<text x="20" y="43" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">Coordination horizontale Secrétaire–Médecin–BPMS, gestion des absences (No-Show) et tableau de bord décisionnel</text>
+<rect x="20" y="60" width="1200" height="72" fill="#FFFFFF" stroke="#334155" stroke-width="1.8"/>
+<rect x="20" y="60" width="32" height="72" fill="#EBF2FA" stroke="#334155" stroke-width="1.8"/>
+<text x="40" y="96.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#334155" transform="rotate(-90 40 96.0)">Patient</text>
+<text x="636.0" y="100.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-style="italic" fill="#475569">Patient présent au cabinet (ou absent à l&#x27;heure prévue)</text>
+<rect x="20" y="152" width="1200" height="430" fill="#FFFFFF" stroke="#334155" stroke-width="1.8"/>
+<rect x="20" y="152" width="32" height="430" fill="#EBF2FA" stroke="#334155" stroke-width="1.8"/>
+<text x="40" y="367.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#334155" transform="rotate(-90 40 367.0)">Cabinet Médical (BPMS)</text>
+<rect x="52" y="152" width="1168" height="140" fill="none" stroke="#94A3B8" stroke-width="1.1"/>
+<rect x="52" y="152" width="28" height="140" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.1"/>
+<text x="70" y="222.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" transform="rotate(-90 70 222.0)">Secrétaire Médicale</text>
+<rect x="52" y="292" width="1168" height="145" fill="none" stroke="#94A3B8" stroke-width="1.1"/>
+<rect x="52" y="292" width="28" height="145" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.1"/>
+<text x="70" y="364.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" transform="rotate(-90 70 364.5)">Médecin</text>
+<rect x="52" y="437" width="1168" height="145" fill="none" stroke="#94A3B8" stroke-width="1.1"/>
+<rect x="52" y="437" width="28" height="145" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.1"/>
+<text x="70" y="509.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" transform="rotate(-90 70 509.5)">Système BPMS / SIAD</text>
+<path d="M 367,132 L 367,190" fill="none" stroke="#0369A1" stroke-width="1.5" stroke-dasharray="6 4" marker-start="url(#circle-msg)" marker-end="url(#arrow-msg)"/>
+<rect x="364" y="134" width="104" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.88"/>
+<text x="416" y="144" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#0369A1">Arrivée physique</text>
+<path d="M 874,566 L 874,574 L 1182,574 L 1182,132" fill="none" stroke="#0369A1" stroke-width="1.5" stroke-dasharray="6 4" marker-start="url(#circle-msg)" marker-end="url(#arrow-msg)"/>
+<rect x="1028" y="134" width="164" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.88"/>
+<text x="1110" y="144" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#0369A1">Récapitulatif / Ordonnance</text>
+<path d="M 131,220 L 180,220" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#arrow-seq)"/>
+<path d="M 220,220 L 285,220" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#arrow-seq)"/>
+<rect x="225" y="201" width="50" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.88"/>
+<text x="250" y="211" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#0F172A">Présent</text>
+<path d="M 200,200 L 200,166 L 622,166 L 622,180" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#arrow-seq)"/>
+<rect x="377" y="150" width="86" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.88"/>
+<text x="420" y="160" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#0F172A">Absent &gt;15min</text>
+<path d="M 705,210 L 780,210" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#arrow-seq)"/>
+<path d="M 367,250 L 367,334" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#arrow-seq)"/>
+<path d="M 450,364 L 500,364" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#arrow-seq)"/>
+<path d="M 656,364 L 700,364" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#arrow-seq)"/>
+<path d="M 740,364 L 790,364" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#arrow-seq)"/>
+<rect x="751" y="344" width="26" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.88"/>
+<text x="764" y="354" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#0F172A">Oui</text>
+<path d="M 720,384 L 720,488" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#arrow-seq)"/>
+<rect x="723" y="412" width="26" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.88"/>
+<text x="736" y="422" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#0F172A">Non</text>
+<path d="M 874,394 L 874,420 L 718,420 L 718,488" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#arrow-seq)"/>
+<path d="M 718,488 L 718,475 L 790,475" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#arrow-seq)"/>
+<path d="M 718,528 L 718,540 L 790,540" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#arrow-seq)"/>
+<path d="M 958,475 L 1025,475 L 1025,488" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#arrow-seq)"/>
+<path d="M 958,540 L 1025,540 L 1025,528" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#arrow-seq)"/>
+<path d="M 1045,508 L 1105,508" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#arrow-seq)"/>
+<path d="M 940,448 L 1010,383" fill="none" stroke="#64748B" stroke-width="1.3" stroke-dasharray="2.5 3.5"/>
+<circle cx="113.0" cy="220.0" r="18.0" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<text x="113.0" y="251" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#0F172A">Heure du RDV</text>
+<polygon points="200.0,200 220,220.0 200.0,240 180,220.0" fill="#FEFCE8" stroke="#CA8A04" stroke-width="1.8"/>
+<g stroke="#92400E" stroke-width="2.4" stroke-linecap="round"><line x1="194.0" y1="214.0" x2="206.0" y2="226.0"/><line x1="206.0" y1="214.0" x2="194.0" y2="226.0"/></g>
+<text x="200.0" y="253" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#0F172A">Patient arrivé</text>
+<text x="200.0" y="265" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#0F172A">(&lt;15min) ?</text>
+<rect x="285" y="190" width="165" height="60" rx="8" ry="8" fill="#F8FAFC" stroke="#1E40AF" stroke-width="1.6"/>
+<g stroke="#1E40AF" fill="none" stroke-width="1.2"><circle cx="297" cy="199" r="2.8"/><path d="M292.5,206.5 C292.5,203 301.5,203 301.5,206.5"/></g>
+<text x="367.5" y="205.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Enregistrer</text>
+<text x="367.5" y="218.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">arrivée &amp;</text>
+<text x="367.5" y="231.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">orienter salle</text>
+<text x="367.5" y="244.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">d&#x27;attente</text>
+<rect x="540" y="180" width="165" height="60" rx="8" ry="8" fill="#F8FAFC" stroke="#1E40AF" stroke-width="1.6"/>
+<g stroke="#1E40AF" fill="none" stroke-width="1.2"><circle cx="552" cy="191" r="3.2"/><circle cx="552" cy="191" r="5.2" stroke-dasharray="1.8 1.5"/></g>
+<text x="622.5" y="202.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Marquer No-Show &amp;</text>
+<text x="622.5" y="215.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">MAJ compteur</text>
+<text x="622.5" y="228.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">absence</text>
+<circle cx="798.0" cy="210.0" r="18.0" fill="#FEF2F2" stroke="#DC2626" stroke-width="3.2"/>
+<circle cx="798.0" cy="210.0" r="7.5" fill="#DC2626"/>
+<text x="798.0" y="241" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#0F172A">Clôture absence</text>
+<rect x="285" y="334" width="165" height="60" rx="8" ry="8" fill="#FFFBEB" stroke="#B45309" stroke-width="1.6"/>
+<g stroke="#B45309" fill="none" stroke-width="1.15"><path d="M293,346 L293,343.5 M295.5,346 L295.5,341.5 M298,346 L298,341.5 M300.5,346 L300.5,343 M293,346 C293,349.5 301.5,349.5 301.5,346 L301.5,344.5"/></g>
+<text x="367.5" y="356.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Réaliser la</text>
+<text x="367.5" y="369.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">consultation</text>
+<text x="367.5" y="382.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">médicale</text>
+<rect x="500" y="334" width="156" height="60" rx="8" ry="8" fill="#F8FAFC" stroke="#1E40AF" stroke-width="1.6"/>
+<g stroke="#1E40AF" fill="none" stroke-width="1.2"><circle cx="512" cy="343" r="2.8"/><path d="M507.5,350.5 C507.5,347 516.5,347 516.5,350.5"/></g>
+<text x="578.0" y="362.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Saisir synthèse &amp;</text>
+<text x="578.0" y="375.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">clôturer acte</text>
+<polygon points="720.0,344 740,364.0 720.0,384 700,364.0" fill="#FEFCE8" stroke="#CA8A04" stroke-width="1.8"/>
+<g stroke="#92400E" stroke-width="2.4" stroke-linecap="round"><line x1="714.0" y1="358.0" x2="726.0" y2="370.0"/><line x1="726.0" y1="358.0" x2="714.0" y2="370.0"/></g>
+<text x="720.0" y="397" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#0F172A">RDV contrôle ?</text>
+<rect x="790" y="334" width="168" height="60" rx="8" ry="8" fill="#F8FAFC" stroke="#1E40AF" stroke-width="1.6"/>
+<g stroke="#1E40AF" fill="none" stroke-width="1.2"><circle cx="802" cy="345" r="3.2"/><circle cx="802" cy="345" r="5.2" stroke-dasharray="1.8 1.5"/></g>
+<text x="874.0" y="356.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Pré-planifier RDV</text>
+<text x="874.0" y="369.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">de suivi (appel</text>
+<text x="874.0" y="382.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">P1)</text>
+<polygon points="718.0,488 738,508.0 718.0,528 698,508.0" fill="#FEFCE8" stroke="#CA8A04" stroke-width="1.8"/>
+<g stroke="#92400E" stroke-width="2.6" stroke-linecap="round"><line x1="718.0" y1="500.0" x2="718.0" y2="516.0"/><line x1="710.0" y1="508.0" x2="726.0" y2="508.0"/></g>
+<text x="650" y="504" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#0F172A">Clôture parallèle</text>
+<rect x="790" y="448" width="168" height="54" rx="8" ry="8" fill="#F8FAFC" stroke="#1E40AF" stroke-width="1.6"/>
+<g stroke="#1E40AF" fill="none" stroke-width="1.2"><path d="M799,455 L806,455 C807.5,455 807.5,458 806,458 L805,458 L805,464 L798,464 L798,456.5 Z"/><line x1="800" y1="460" x2="803.5" y2="460"/><line x1="800" y1="462" x2="803.5" y2="462"/></g>
+<text x="874.0" y="467.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Calculer KPIs</text>
+<text x="874.0" y="480.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">SIAD (durée,</text>
+<text x="874.0" y="493.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">remplissage)</text>
+<rect x="790" y="514" width="168" height="52" rx="8" ry="8" fill="#F8FAFC" stroke="#1E40AF" stroke-width="1.6"/>
+<g stroke="#1E40AF" fill="#1E40AF" stroke-width="1.1"><rect x="797" y="521.5" width="11" height="7.5" rx="1"/><path d="M797,521.5 L802.5,525.8 L808,521.5" fill="none" stroke="#FFFFFF"/></g>
+<text x="874.0" y="532.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Envoyer</text>
+<text x="874.0" y="545.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">récapitulatif</text>
+<text x="874.0" y="558.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">patient</text>
+<polygon points="1025.0,488 1045,508.0 1025.0,528 1005,508.0" fill="#FEFCE8" stroke="#CA8A04" stroke-width="1.8"/>
+<g stroke="#92400E" stroke-width="2.6" stroke-linecap="round"><line x1="1025.0" y1="500.0" x2="1025.0" y2="516.0"/><line x1="1017.0" y1="508.0" x2="1033.0" y2="508.0"/></g>
+<circle cx="1123.0" cy="508.0" r="18.0" fill="#FEF2F2" stroke="#DC2626" stroke-width="3.2"/>
+<text x="1123.0" y="539" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#0F172A">Consultation</text>
+<text x="1123.0" y="551" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#0F172A">clôturée</text>
+<path d="M1000,342 L1000,376 A28.0,7 0 0,0 1056,376 L1056,342 Z" fill="#F1F5F9" stroke="#475569" stroke-width="1.4"/>
+<ellipse cx="1028.0" cy="342" rx="28.0" ry="7" fill="#E2E8F0" stroke="#475569" stroke-width="1.4"/>
+<path d="M1000,348 A28.0,6 0 0,0 1056,348" fill="none" stroke="#475569" stroke-width="1.1"/>
+<text x="1028.0" y="396" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#475569">Entrepôt SIAD</text>
+<text x="1224" y="606" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#475569">Notation BPMN 2.0 conforme au guide USTHB — Trait plein : Flux de séquence | Pointillés : Flux de message | Doubles cercles : Événements intermédiaires</text>
+</svg>

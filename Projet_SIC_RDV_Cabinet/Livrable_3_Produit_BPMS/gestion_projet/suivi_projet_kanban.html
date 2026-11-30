@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tableau de Suivi Mini-Projet SIC — Cabinet Médical El-Amel</title>
+  <style>
+    body { font-family: "Segoe UI", Arial, sans-serif; margin: 0; background: #f1f5f9; color: #0f172a; }
+    .hdr { background: #1e293b; color: #fff; padding: 14px 22px; display: flex; justify-content: space-between; align-items: center; }
+    .hdr h1 { margin: 0; font-size: 1.05rem; }
+    .hdr span { font-size: 0.82rem; color: #cbd5e1; }
+    .board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; padding: 18px; }
+    .col { background: #e2e8f0; border-radius: 10px; padding: 12px; }
+    .col h2 { margin: 0 0 10px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.03em; color: #334155; display: flex; justify-content: space-between; }
+    .card { background: #fff; border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; box-shadow: 0 1px 2px rgba(0,0,0,0.08); border-left: 4px solid #2563eb; }
+    .card.m2 { border-left-color: #0d9488; }
+    .card.m3 { border-left-color: #7c3aed; }
+    .card.all { border-left-color: #d97706; }
+    .id { font-size: 0.72rem; font-weight: 700; color: #64748b; }
+    .title { font-size: 0.86rem; font-weight: 600; margin: 4px 0 8px; }
+    .meta { display: flex; justify-content: space-between; font-size: 0.75rem; color: #475569; }
+    .pill { background: #dbeafe; color: #1e40af; padding: 1px 7px; border-radius: 999px; font-weight: 600; }
+    .pill.done { background: #dcfce7; color: #166534; }
+    .pill.prog { background: #fef3c7; color: #92400e; }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <h1>Suivi de Projet SIC (Trello / Jira Kanban) — Cabinet Médical El-Amel</h1>
+    <span>Équipe : 3 Membres (M1, M2, M3) · Outils : Bizagi Modeler · Bonita Studio/Portal · Trello/Jira</span>
+  </div>
+  <div class="board">
+    <div class="col">
+      <h2>Phase 1 : Analyse &amp; Cadrage <span>3</span></h2>
+      <div class="card"><div class="id">SIC-01 · HAUTE</div><div class="title">Cadrage métier : Découpage systémique, SIPOC, IGOE &amp; Process Scoping</div><div class="meta"><span>Membre 1 (4h)</span><span class="pill done">Terminé</span></div></div>
+      <div class="card"><div class="id">SIC-02 · HAUTE</div><div class="title">Audit de l'existant (As-Is) et critique du registre papier</div><div class="meta"><span>Membre 1 (3h)</span><span class="pill done">Terminé</span></div></div>
+      <div class="card m2"><div class="id">SIC-03 · HAUTE</div><div class="title">Décomposition par Token Analysis &amp; Arity Analysis (3 processus)</div><div class="meta"><span>Membre 2 (3h)</span><span class="pill done">Terminé</span></div></div>
+    </div>
+    <div class="col">
+      <h2>Phase 2 : Modélisation BPMN <span>1</span></h2>
+      <div class="card m2"><div class="id">SIC-04 · HAUTE</div><div class="title">Modélisation BPMN 2.0 As-Is &amp; To-Be (P1, P2, P3) sous Bizagi Modeler</div><div class="meta"><span>Membre 2 (6h)</span><span class="pill done">Terminé</span></div></div>
+    </div>
+    <div class="col">
+      <h2>Phase 3 : Workflow Bonita <span>3</span></h2>
+      <div class="card m3"><div class="id">SIC-05 · HAUTE</div><div class="title">Import BPMN dans Bonita Studio &amp; déploiement BDM (DemandeRDV)</div><div class="meta"><span>Membre 3 (4h)</span><span class="pill done">Terminé</span></div></div>
+      <div class="card m3"><div class="id">SIC-06 · HAUTE</div><div class="title">Mapping acteurs ACME, tâches humaines &amp; conditions Groovy</div><div class="meta"><span>Membre 3 (6h)</span><span class="pill done">Terminé</span></div></div>
+      <div class="card m3"><div class="id">SIC-07 · HAUTE</div><div class="title">Tests d'exécution des workflows dans Bonita User Application (Portal)</div><div class="meta"><span>Membre 3 (5h)</span><span class="pill done">Terminé</span></div></div>
+    </div>
+    <div class="col">
+      <h2>Phase 4 : Tests &amp; Livrables <span>3</span></h2>
+      <div class="card m2"><div class="id">SIC-08 · HAUTE</div><div class="title">Validation croisée As-Is / To-Be &amp; scénarios T1–T5 dans Bonita</div><div class="meta"><span>Membre 2 (3h)</span><span class="pill done">Terminé</span></div></div>
+      <div class="card"><div class="id">SIC-09 · HAUTE</div><div class="title">Rédaction du rapport (8 pages), captures Bonita/Trello &amp; section IA</div><div class="meta"><span>Membre 1 (5h)</span><span class="pill done">Terminé</span></div></div>
+      <div class="card all"><div class="id">SIC-10 · HAUTE</div><div class="title">Slides (6 pages) &amp; vidéo 3 parties (démo Bonita + Trello/Jira)</div><div class="meta"><span>M1 + M2 + M3 (4h)</span><span class="pill prog">En cours</span></div></div>
+    </div>
+  </div>
+</body>
+</html>

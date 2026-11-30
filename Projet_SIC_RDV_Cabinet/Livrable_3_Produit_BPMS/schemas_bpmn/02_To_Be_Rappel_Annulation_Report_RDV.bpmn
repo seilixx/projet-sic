@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_02_To_Be_Rappel_Annulation_Report_RDV" targetNamespace="http://usthb.dz/sic/cabinet-medical" exporter="SIC-BPMN-Generator" exporterVersion="2.0">
+  <bpmn:collaboration id="Collab_02_To_Be_Rappel_Annulation_Report_RDV">
+    <bpmn:participant id="Pool_Patient_P2" name="Patient" />
+    <bpmn:participant id="Pool_Cabinet_P2" name="Cabinet Médical (BPMS)" processRef="Process_Pool_Cabinet_P2" />
+    <bpmn:messageFlow id="e2_m1" sourceRef="p2_send_rappel" targetRef="Pool_Patient_P2" name="Rappel J-1" />
+    <bpmn:messageFlow id="e2_m2" sourceRef="Pool_Patient_P2" targetRef="p2_ev_conf" name="Confirme" />
+    <bpmn:messageFlow id="e2_m3" sourceRef="Pool_Patient_P2" targetRef="p2_ev_annul" name="Annule/Reporte" />
+    <bpmn:messageFlow id="e2_m4" sourceRef="p2_send_wl" targetRef="Pool_Patient_P2" name="Offre créneau" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_Pool_Cabinet_P2" isExecutable="true">
+    <bpmn:laneSet id="LaneSet_Pool_Cabinet_P2">
+      <bpmn:lane id="Lane_BPMS_P2" name="Système BPMS / Workflow">
+        <bpmn:flowNodeRef>p2_timer_start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>p2_send_rappel</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>p2_gw_event</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>p2_ev_conf</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>p2_srv_conf</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>p2_end_conf</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>p2_ev_annul</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>p2_ev_timeout</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>p2_srv_free</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>p2_gw_wl</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>p2_send_wl</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>p2_end_wl</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>p2_end_libre</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Secretaire_P2" name="Secrétaire Médicale">
+        <bpmn:flowNodeRef>p2_sec_appel</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>p2_gw_joign</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>p2_sec_end</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:sendTask id="p2_send_rappel" name="Envoyer rappel J-1 (SMS / Portail)" />
+    <bpmn:endEvent id="p2_end_libre" name="Créneau remis libre" />
+    <bpmn:intermediateCatchEvent id="p2_ev_timeout" name="Délai 12h expiré">
+      <bpmn:timerEventDefinition id="TimerDef_p2_ev_timeout" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:userTask id="p2_sec_appel" name="Relancer patient par téléphone" />
+    <bpmn:exclusiveGateway id="p2_gw_joign" name="Confirme ?" />
+    <bpmn:serviceTask id="p2_srv_free" name="Libérer créneau &amp; journaliser" />
+    <bpmn:endEvent id="p2_sec_end" name="RDV maintenu" />
+    <bpmn:startEvent id="p2_timer_start" name="J-1 (09h00)">
+      <bpmn:timerEventDefinition id="TimerDef_p2_timer_start" />
+    </bpmn:startEvent>
+    <bpmn:sendTask id="p2_send_wl" name="Proposer créneau au 1er en attente" />
+    <bpmn:exclusiveGateway id="p2_gw_wl" name="Liste d'attente ?" />
+    <bpmn:intermediateCatchEvent id="p2_ev_annul" name="Annulation / Report">
+      <bpmn:messageEventDefinition id="MsgDef_p2_ev_annul" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:endEvent id="p2_end_conf" name="Prêt pour visite" />
+    <bpmn:endEvent id="p2_end_wl" name="Créneau réattribué">
+      <bpmn:messageEventDefinition id="MsgDef_p2_end_wl" />
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="p2_srv_conf" name="Marquer RDV « Confirmé J-1 »" />
+    <bpmn:intermediateCatchEvent id="p2_ev_conf" name="Confirmation reçue">
+      <bpmn:messageEventDefinition id="MsgDef_p2_ev_conf" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:eventBasedGateway id="p2_gw_event" name="Attente réponse" />
+    <bpmn:sequenceFlow id="e2_1" sourceRef="p2_timer_start" targetRef="p2_send_rappel" />
+    <bpmn:sequenceFlow id="e2_2" sourceRef="p2_send_rappel" targetRef="p2_gw_event" />
+    <bpmn:sequenceFlow id="e2_3" sourceRef="p2_gw_event" targetRef="p2_ev_conf" />
+    <bpmn:sequenceFlow id="e2_4" sourceRef="p2_ev_conf" targetRef="p2_srv_conf" />
+    <bpmn:sequenceFlow id="e2_5" sourceRef="p2_srv_conf" targetRef="p2_end_conf" />
+    <bpmn:sequenceFlow id="e2_6" sourceRef="p2_gw_event" targetRef="p2_ev_annul" />
+    <bpmn:sequenceFlow id="e2_7" sourceRef="p2_gw_event" targetRef="p2_ev_timeout" />
+    <bpmn:sequenceFlow id="e2_8" sourceRef="p2_ev_annul" targetRef="p2_srv_free" />
+    <bpmn:sequenceFlow id="e2_9" sourceRef="p2_ev_timeout" targetRef="p2_sec_appel" />
+    <bpmn:sequenceFlow id="e2_10" sourceRef="p2_sec_appel" targetRef="p2_gw_joign" />
+    <bpmn:sequenceFlow id="e2_10b" sourceRef="p2_gw_joign" targetRef="p2_sec_end" name="Oui" />
+    <bpmn:sequenceFlow id="e2_11" sourceRef="p2_gw_joign" targetRef="p2_srv_free" name="Non / Injoignable" />
+    <bpmn:sequenceFlow id="e2_12" sourceRef="p2_srv_free" targetRef="p2_gw_wl" />
+    <bpmn:sequenceFlow id="e2_13" sourceRef="p2_gw_wl" targetRef="p2_send_wl" name="Oui" />
+    <bpmn:sequenceFlow id="e2_14" sourceRef="p2_send_wl" targetRef="p2_end_wl" />
+    <bpmn:sequenceFlow id="e2_15" sourceRef="p2_gw_wl" targetRef="p2_end_libre" name="Non" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_02_To_Be_Rappel_Annulation_Report_RDV">
+    <bpmndi:BPMNPlane id="Plane_02_To_Be_Rappel_Annulation_Report_RDV" bpmnElement="Collab_02_To_Be_Rappel_Annulation_Report_RDV">
+      <bpmndi:BPMNShape id="Shape_Pool_Patient_P2" bpmnElement="Pool_Patient_P2" isHorizontal="true">
+        <dc:Bounds x="20" y="60" width="1200" height="72" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Pool_Cabinet_P2" bpmnElement="Pool_Cabinet_P2" isHorizontal="true">
+        <dc:Bounds x="20" y="152" width="1200" height="395" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_BPMS_P2" bpmnElement="Lane_BPMS_P2" isHorizontal="true">
+        <dc:Bounds x="52" y="152" width="1168" height="275" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Secretaire_P2" bpmnElement="Lane_Secretaire_P2" isHorizontal="true">
+        <dc:Bounds x="52" y="427" width="1168" height="120" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_p2_timer_start" bpmnElement="p2_timer_start">
+        <dc:Bounds x="90" y="255" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_p2_send_rappel" bpmnElement="p2_send_rappel">
+        <dc:Bounds x="165" y="243" width="144" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_p2_gw_event" bpmnElement="p2_gw_event">
+        <dc:Bounds x="350" y="251" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_p2_ev_conf" bpmnElement="p2_ev_conf">
+        <dc:Bounds x="455" y="178" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_p2_srv_conf" bpmnElement="p2_srv_conf">
+        <dc:Bounds x="545" y="166" width="156" height="58" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_p2_end_conf" bpmnElement="p2_end_conf">
+        <dc:Bounds x="760" y="178" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_p2_ev_annul" bpmnElement="p2_ev_annul">
+        <dc:Bounds x="455" y="255" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_p2_ev_timeout" bpmnElement="p2_ev_timeout">
+        <dc:Bounds x="455" y="335" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_p2_srv_free" bpmnElement="p2_srv_free">
+        <dc:Bounds x="565" y="270" width="146" height="58" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_p2_gw_wl" bpmnElement="p2_gw_wl">
+        <dc:Bounds x="755" y="279" width="40" height="40" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_p2_send_wl" bpmnElement="p2_send_wl">
+        <dc:Bounds x="850" y="270" width="156" height="58" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_p2_end_wl" bpmnElement="p2_end_wl">
+        <dc:Bounds x="1065" y="281" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_p2_end_libre" bpmnElement="p2_end_libre">
+        <dc:Bounds x="880" y="360" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_p2_sec_appel" bpmnElement="p2_sec_appel">
+        <dc:Bounds x="545" y="458" width="148" height="58" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_p2_gw_joign" bpmnElement="p2_gw_joign">
+        <dc:Bounds x="740" y="467" width="40" height="40" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_p2_sec_end" bpmnElement="p2_sec_end">
+        <dc:Bounds x="850" y="469" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_e2_m1" bpmnElement="e2_m1">
+        <di:waypoint x="237" y="243" />
+        <di:waypoint x="237" y="132" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_e2_m2" bpmnElement="e2_m2">
+        <di:waypoint x="473" y="132" />
+        <di:waypoint x="473" y="178" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_e2_m3" bpmnElement="e2_m3">
+        <di:waypoint x="405" y="132" />
+        <di:waypoint x="405" y="240" />
+        <di:waypoint x="473" y="240" />
+        <di:waypoint x="473" y="255" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_e2_m4" bpmnElement="e2_m4">
+        <di:waypoint x="928" y="270" />
+        <di:waypoint x="928" y="132" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_e2_1" bpmnElement="e2_1">
+        <di:waypoint x="126" y="273" />
+        <di:waypoint x="165" y="273" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_e2_2" bpmnElement="e2_2">
+        <di:waypoint x="309" y="273" />
+        <di:waypoint x="350" y="273" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_e2_3" bpmnElement="e2_3">
+        <di:waypoint x="372" y="251" />
+        <di:waypoint x="372" y="196" />
+        <di:waypoint x="455" y="196" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_e2_4" bpmnElement="e2_4">
+        <di:waypoint x="491" y="196" />
+        <di:waypoint x="545" y="196" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_e2_5" bpmnElement="e2_5">
+        <di:waypoint x="701" y="196" />
+        <di:waypoint x="760" y="196" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_e2_6" bpmnElement="e2_6">
+        <di:waypoint x="394" y="273" />
+        <di:waypoint x="455" y="273" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_e2_7" bpmnElement="e2_7">
+        <di:waypoint x="372" y="295" />
+        <di:waypoint x="372" y="353" />
+        <di:waypoint x="455" y="353" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_e2_8" bpmnElement="e2_8">
+        <di:waypoint x="491" y="273" />
+        <di:waypoint x="530" y="273" />
+        <di:waypoint x="530" y="299" />
+        <di:waypoint x="565" y="299" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_e2_9" bpmnElement="e2_9">
+        <di:waypoint x="473" y="371" />
+        <di:waypoint x="473" y="487" />
+        <di:waypoint x="545" y="487" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_e2_10" bpmnElement="e2_10">
+        <di:waypoint x="693" y="487" />
+        <di:waypoint x="740" y="487" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_e2_10b" bpmnElement="e2_10b">
+        <di:waypoint x="780" y="487" />
+        <di:waypoint x="850" y="487" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_e2_11" bpmnElement="e2_11">
+        <di:waypoint x="760" y="467" />
+        <di:waypoint x="760" y="412" />
+        <di:waypoint x="638" y="412" />
+        <di:waypoint x="638" y="328" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_e2_12" bpmnElement="e2_12">
+        <di:waypoint x="711" y="299" />
+        <di:waypoint x="755" y="299" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_e2_13" bpmnElement="e2_13">
+        <di:waypoint x="795" y="299" />
+        <di:waypoint x="850" y="299" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_e2_14" bpmnElement="e2_14">
+        <di:waypoint x="1006" y="299" />
+        <di:waypoint x="1065" y="299" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_e2_15" bpmnElement="e2_15">
+        <di:waypoint x="775" y="319" />
+        <di:waypoint x="775" y="378" />
+        <di:waypoint x="880" y="378" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
