@@ -57,10 +57,10 @@ def chrome_pdf(html_str: str, pdf_path: str) -> int:
 
 
 def build_slides_html() -> str:
-    img_asis = path_uri(os.path.join(SCHEMAS_DIR, "00_As_Is_Gestion_RDV_Papier.png"))
-    img_p1 = path_uri(os.path.join(SCHEMAS_DIR, "01_To_Be_Prise_Confirmation_RDV.png"))
-    img_p2 = path_uri(os.path.join(SCHEMAS_DIR, "02_To_Be_Rappel_Annulation_Report_RDV.png"))
-    img_p3 = path_uri(os.path.join(SCHEMAS_DIR, "03_To_Be_Accueil_Consultation_Cloture.png"))
+    img_asis = path_uri(os.path.join(SCHEMAS_DIR, "bizagi_00_As_Is.png"))
+    img_p1 = path_uri(os.path.join(SCHEMAS_DIR, "bizagi_01_To_Be_P1.png"))
+    img_p2 = path_uri(os.path.join(SCHEMAS_DIR, "bizagi_02_To_Be_P2.png"))
+    img_p3 = path_uri(os.path.join(SCHEMAS_DIR, "bizagi_03_To_Be_P3.png"))
     img_bonita_studio = path_uri(os.path.join(BONITA_DIR, "bonita_studio_p3.png"))
     img_bonita_portal = path_uri(os.path.join(BONITA_DIR, "bonita_done_tasks.png"))
     img_kanban = path_uri(os.path.join(GEST_DIR, "trello_kanban.jpg"))
@@ -341,10 +341,10 @@ def build_slides_html() -> str:
 
 def build_pptx(pptx_path: str) -> None:
     imgs = [
-        ("rIdImg1", os.path.join(SCHEMAS_DIR, "00_As_Is_Gestion_RDV_Papier.png")),
-        ("rIdImg2", os.path.join(SCHEMAS_DIR, "01_To_Be_Prise_Confirmation_RDV.png")),
-        ("rIdImg3", os.path.join(SCHEMAS_DIR, "02_To_Be_Rappel_Annulation_Report_RDV.png")),
-        ("rIdImg4", os.path.join(SCHEMAS_DIR, "03_To_Be_Accueil_Consultation_Cloture.png")),
+        ("rIdImg1", os.path.join(SCHEMAS_DIR, "bizagi_00_As_Is.png")),
+        ("rIdImg2", os.path.join(SCHEMAS_DIR, "bizagi_01_To_Be_P1.png")),
+        ("rIdImg3", os.path.join(SCHEMAS_DIR, "bizagi_02_To_Be_P2.png")),
+        ("rIdImg4", os.path.join(SCHEMAS_DIR, "bizagi_03_To_Be_P3.png")),
         ("rIdImg5", os.path.join(BONITA_DIR, "bonita_studio_p3.png")),
         ("rIdImg6", os.path.join(BONITA_DIR, "bonita_done_tasks.png")),
         ("rIdImg7", os.path.join(GEST_DIR, "trello_kanban.jpg")),

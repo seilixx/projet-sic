@@ -28,12 +28,11 @@ def path_uri(p: str) -> str:
 
 
 def build_html() -> str:
-    img_asis = path_uri(os.path.join(SCHEMAS_DIR, "00_As_Is_Gestion_RDV_Papier.png"))
+    img_asis = path_uri(os.path.join(SCHEMAS_DIR, "bizagi_00_As_Is.png"))
     img_glob = path_uri(os.path.join(SCHEMAS_DIR, "00_Cartographie_Globale_3_Processus.png"))
-    img_bizagi = path_uri(os.path.join(SCHEMAS_DIR, "bizagi_p1.png"))
-    img_p1 = path_uri(os.path.join(SCHEMAS_DIR, "01_To_Be_Prise_Confirmation_RDV.png"))
-    img_p2 = path_uri(os.path.join(SCHEMAS_DIR, "02_To_Be_Rappel_Annulation_Report_RDV.png"))
-    img_p3 = path_uri(os.path.join(SCHEMAS_DIR, "03_To_Be_Accueil_Consultation_Cloture.png"))
+    img_p1 = path_uri(os.path.join(SCHEMAS_DIR, "bizagi_01_To_Be_P1.png"))
+    img_p2 = path_uri(os.path.join(SCHEMAS_DIR, "bizagi_02_To_Be_P2.png"))
+    img_p3 = path_uri(os.path.join(SCHEMAS_DIR, "bizagi_03_To_Be_P3.png"))
     img_bonita_studio = path_uri(os.path.join(BONITA_DIR, "bonita_studio_p3.png"))
     img_bonita_done = path_uri(os.path.join(BONITA_DIR, "bonita_done_tasks.png"))
     img_trello_board = path_uri(os.path.join(GEST_DIR, "trello_kanban.jpg"))
@@ -420,19 +419,14 @@ def build_html() -> str:
   exécution pas-à-pas dans <strong>Bonita User Application</strong> (démarrage de cas, prise en charge et achèvement des tâches humaines).
 </p>
 
-<figure class="short">
-  <img src="{img_bizagi}" alt="Modèle P1 sous Bizagi Modeler" />
-  <figcaption>Figure 6 — Validation visuelle de la cartographie To-Be (P1) importée dans Bizagi Modeler.</figcaption>
-</figure>
-
 <div class="two-col">
   <figure>
     <img src="{img_bonita_studio}" alt="Workflow P3 importé dans Bonita Studio" />
-    <figcaption>Figure 7 — Modèle P3 importé et validé (0 erreur) dans Bonita Studio.</figcaption>
+    <figcaption>Figure 6 — Modèle P3 importé et validé (0 erreur) dans Bonita Studio.</figcaption>
   </figure>
   <figure>
     <img src="{img_bonita_done}" alt="Tâches terminées dans Bonita Portal" />
-    <figcaption>Figure 8 — Exécution complète des 3 tâches de P3 dans Bonita Portal (Done tasks : 3/3).</figcaption>
+    <figcaption>Figure 7 — Exécution complète des 3 tâches de P3 dans Bonita Portal (Done tasks : 3/3).</figcaption>
   </figure>
 </div>
 
@@ -477,11 +471,11 @@ def build_html() -> str:
 <div class="two-col">
   <figure class="short">
     <img src="{img_trello_board}" alt="Tableau Kanban Trello du mini-projet" />
-    <figcaption>Figure 9 — Tableau Kanban réel sous Trello (4 phases, 10 cartes [SIC-01] à [SIC-10]).</figcaption>
+    <figcaption>Figure 8 — Tableau Kanban réel sous Trello (4 phases, 10 cartes [SIC-01] à [SIC-10]).</figcaption>
   </figure>
   <figure class="short">
     <img src="{img_trello_table}" alt="Vue Tableau Trello des tâches achevées" />
-    <figcaption>Figure 10 — Vue Tableau Trello confirmant l'achèvement des tâches de l'équipe.</figcaption>
+    <figcaption>Figure 9 — Vue Tableau Trello confirmant l'achèvement des tâches de l'équipe.</figcaption>
   </figure>
 </div>
 
@@ -565,16 +559,15 @@ def build_pdf(html_str: str, pdf_path: str) -> int:
 def build_docx(docx_path: str) -> None:
     """Construit un fichier .docx valide contenant le rapport complet et les 7 figures PNG."""
     images = [
-        ("rIdImg1", os.path.join(SCHEMAS_DIR, "00_As_Is_Gestion_RDV_Papier.png"), 5800000, 2560000),
+        ("rIdImg1", os.path.join(SCHEMAS_DIR, "bizagi_00_As_Is.png"), 5800000, 2400000),
         ("rIdImg2", os.path.join(SCHEMAS_DIR, "00_Cartographie_Globale_3_Processus.png"), 5600000, 1885000),
-        ("rIdImg3", os.path.join(SCHEMAS_DIR, "01_To_Be_Prise_Confirmation_RDV.png"), 5800000, 2900000),
-        ("rIdImg4", os.path.join(SCHEMAS_DIR, "02_To_Be_Rappel_Annulation_Report_RDV.png"), 5800000, 2710000),
-        ("rIdImg5", os.path.join(SCHEMAS_DIR, "03_To_Be_Accueil_Consultation_Cloture.png"), 5800000, 2900000),
-        ("rIdImg6", os.path.join(SCHEMAS_DIR, "bizagi_p1.png"), 5600000, 3150000),
-        ("rIdImg7", os.path.join(BONITA_DIR, "bonita_studio_p3.png"), 5600000, 3150000),
-        ("rIdImg8", os.path.join(BONITA_DIR, "bonita_done_tasks.png"), 5600000, 3050000),
-        ("rIdImg9", os.path.join(GEST_DIR, "trello_kanban.jpg"), 5600000, 2900000),
-        ("rIdImg10", os.path.join(GEST_DIR, "trello_tableau.png"), 5600000, 2100000),
+        ("rIdImg3", os.path.join(SCHEMAS_DIR, "bizagi_01_To_Be_P1.png"), 5800000, 3200000),
+        ("rIdImg4", os.path.join(SCHEMAS_DIR, "bizagi_02_To_Be_P2.png"), 5800000, 2750000),
+        ("rIdImg5", os.path.join(SCHEMAS_DIR, "bizagi_03_To_Be_P3.png"), 5800000, 2750000),
+        ("rIdImg6", os.path.join(BONITA_DIR, "bonita_studio_p3.png"), 5600000, 3150000),
+        ("rIdImg7", os.path.join(BONITA_DIR, "bonita_done_tasks.png"), 5600000, 3050000),
+        ("rIdImg8", os.path.join(GEST_DIR, "trello_kanban.jpg"), 5600000, 2900000),
+        ("rIdImg9", os.path.join(GEST_DIR, "trello_tableau.png"), 5600000, 2100000),
     ]
 
     def p_xml(text: str, bold: bool = False, size: int = 21, color: str = "1E293B", space_after: int = 120, align: str = "both") -> str:
@@ -666,9 +659,8 @@ def build_docx(docx_path: str) -> None:
         img_xml("rIdImg5", 5800000, 2900000, "Figure 5 — Processus Cible 3 (To-Be) : Accueil Jour J, Consultation, Clôture et SIAD.", 5),
         h_xml("6. Implémentation et tests sous Bonita BPMS"),
         p_xml("Les diagrammes As-Is et To-Be ont été modélisés au standard BPMN 2.0 sous Bizagi Modeler, puis importés et rendus exécutables dans Bonita Studio : création et déploiement du BDM (DemandeRDV), mappage des acteurs ACME sur les Lanes, écriture des conditions Groovy sur les passerelles XOR et exécution/validation dans Bonita User Application (Portal)."),
-        img_xml("rIdImg6", 5600000, 3150000, "Figure 6 — Modèle P1 importé et validé dans Bizagi Modeler.", 6),
-        img_xml("rIdImg7", 5600000, 3150000, "Figure 7 — Modèle P3 importé et validé (0 erreur) dans Bonita Studio.", 7),
-        img_xml("rIdImg8", 5600000, 3050000, "Figure 8 — Exécution complète des 3 tâches de P3 dans Bonita Portal (Done tasks : 3/3).", 8),
+        img_xml("rIdImg6", 5600000, 3150000, "Figure 6 — Modèle P3 importé et validé (0 erreur) dans Bonita Studio.", 6),
+        img_xml("rIdImg7", 5600000, 3050000, "Figure 7 — Exécution complète des 3 tâches de P3 dans Bonita Portal (Done tasks : 3/3).", 7),
         h_xml("7. Gestion du projet sous Trello et répartition des tâches"),
         table_xml(
             ["Membre", "Rôle", "Contributions"],
@@ -678,8 +670,8 @@ def build_docx(docx_path: str) -> None:
                 ["Membre 3", "Intégrateur Bonita BPMS", "Import Bonita Studio, BDM DemandeRDV, mapping acteurs, Groovy et démo Bonita Portal (Vidéo Partie 3)"],
             ],
         ),
-        img_xml("rIdImg9", 5600000, 2900000, "Figure 9 — Tableau Kanban réel sous Trello (4 phases, 10 cartes).", 9),
-        img_xml("rIdImg10", 5600000, 2100000, "Figure 10 — Vue Tableau Trello confirmant l'achèvement des tâches.", 10),
+        img_xml("rIdImg8", 5600000, 2900000, "Figure 8 — Tableau Kanban réel sous Trello (4 phases, 10 cartes).", 8),
+        img_xml("rIdImg9", 5600000, 2100000, "Figure 9 — Vue Tableau Trello confirmant l'achèvement des tâches.", 9),
         h_xml("8. Ressources IA utilisées (Section 8 du cahier des charges)"),
         table_xml(
             ["Problème", "Outil IA", "Utilité apportée", "Raison du choix & vérification"],
