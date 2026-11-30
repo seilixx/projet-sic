@@ -28,6 +28,7 @@ def path_uri(p: str) -> str:
 
 
 def build_html() -> str:
+    img_usthb = path_uri(os.path.join(SRC_DIR, "usthb_logo.png"))
     img_asis = path_uri(os.path.join(SCHEMAS_DIR, "bizagi_00_As_Is.png"))
     img_glob = path_uri(os.path.join(SCHEMAS_DIR, "00_Cartographie_Globale_3_Processus.png"))
     img_p1 = path_uri(os.path.join(SCHEMAS_DIR, "bizagi_01_To_Be_P1.png"))
@@ -160,16 +161,7 @@ def build_html() -> str:
 <!-- ==================== PAGE DE GARDE ==================== -->
 <section class="cover">
   <div style="width:100%;">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 155" width="115" height="110" style="margin:0 auto 8px; display:block;">
-      <path d="M 32 76 A 48 48 0 0 1 128 76 Z" fill="#2348A6"/>
-      <path d="M 46 76 C 46 48 64 36 74 36 L 74 76 Z" fill="#FFFFFF"/>
-      <path d="M 78 76 C 78 48 96 36 106 36 L 106 76 Z" fill="#FFFFFF"/>
-      <path d="M 110 76 C 110 56 120 46 126 44 L 126 76 Z" fill="#FFFFFF"/>
-      <rect x="30" y="80" width="100" height="4" fill="#2348A6"/>
-      <text x="80" y="102" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#2348A6">جامعة هواري بومدين</text>
-      <text x="80" y="117" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#2348A6">للعلوم والتكنولوجيا</text>
-      <text x="80" y="142" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="800" letter-spacing="4" fill="#2348A6">USTHB</text>
-    </svg>
+    <img src="{img_usthb}" alt="USTHB" style="width:190px; height:auto; margin:0 auto 10px; display:block;" />
     <div class="cover-univ">Université des Sciences et de la Technologie<br/>Houari Boumediene (USTHB)</div>
     <div class="cover-m2">Master 2 IL</div>
 
@@ -561,6 +553,7 @@ def build_pdf(html_str: str, pdf_path: str) -> int:
 def build_docx(docx_path: str) -> None:
     """Construit un fichier .docx valide contenant le rapport complet et les 7 figures PNG."""
     images = [
+        ("rIdImgLogo", os.path.join(SRC_DIR, "usthb_logo.png"), 2638425, 1409700),
         ("rIdImg1", os.path.join(SCHEMAS_DIR, "bizagi_00_As_Is.png"), 5800000, 2400000),
         ("rIdImg2", os.path.join(SCHEMAS_DIR, "00_Cartographie_Globale_3_Processus.png"), 5600000, 1885000),
         ("rIdImg3", os.path.join(SCHEMAS_DIR, "bizagi_01_To_Be_P1.png"), 5800000, 3200000),
@@ -630,6 +623,7 @@ def build_docx(docx_path: str) -> None:
         return "".join(t)
 
     body_parts = [
+        img_xml("rIdImgLogo", 2638425, 1409700, "", 11),
         p_xml("Université des Sciences et de la Technologie", bold=True, size=30, color="111827", space_after=40, align="center"),
         p_xml("Houari Boumediene (USTHB)", bold=True, size=30, color="111827", space_after=80, align="center"),
         p_xml("Master 2 IL", size=24, color="374151", space_after=260, align="center"),
@@ -740,9 +734,13 @@ def main():
     pdf_out = os.path.join(RAPPORT_DIR, "Rapport_MiniProjet_SIC_RDV_Cabinet.pdf")
     pages = build_pdf(html_str, pdf_out)
     docx_out = os.path.join(RAPPORT_DIR, "Rapport_MiniProjet_SIC_RDV_Cabinet.docx")
-    build_docx(docx_out)
+    lock_file = os.path.join(RAPPORT_DIR, "~$pport_MiniProjet_SIC_RDV_Cabinet.docx")
+    if os.path.exists(lock_file):
+        print(f"DOCX conservé tel quel (ouvert dans Word) : {docx_out}")
+    else:
+        build_docx(docx_out)
+        print(f"Rapport DOCX généré : {docx_out}")
     print(f"Rapport PDF généré ({pages} pages) : {pdf_out}")
-    print(f"Rapport DOCX généré : {docx_out}")
 
 
 if __name__ == "__main__":
