@@ -141,9 +141,9 @@ def build_slides_html() -> str:
       exécution sous Bonita Studio / Portal et gestion sous Trello / Jira.
     </p>
     <div class="badge-row">
-      <div class="hero-badge"><strong>Partie 1 :</strong> CHARANE Mohamed Ilies — Cadrage SI &amp; As-Is</div>
-      <div class="hero-badge"><strong>Partie 2 :</strong> SADEDDINE Yacine Red — Processus To-Be (BPMN)</div>
-      <div class="hero-badge"><strong>Partie 3 :</strong> AITYOUNES Abdelmalek — Démo Bonita &amp; Trello</div>
+      <div class="hero-badge"><strong>Partie 1 :</strong> AITYOUNES Abdelmalek — Cadrage SI &amp; As-Is</div>
+      <div class="hero-badge"><strong>Partie 2 :</strong> CHARANE Mohamed Ilies — Processus To-Be (BPMN)</div>
+      <div class="hero-badge"><strong>Partie 3 :</strong> SADEDDINE Yacine Red — Démo Bonita &amp; Trello</div>
     </div>
   </div>
   <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:12px; background:rgba(15,23,42,0.45); padding:12px 16px; border-radius:10px; border:1px solid rgba(255,255,255,0.18);">
@@ -327,7 +327,7 @@ def build_slides_html() -> str:
       </div>
       <div class="card" style="margin-top:8px;">
         <h3>Répartition de l'équipe (G2)</h3>
-        <p><strong>CHARANE M. Ilies :</strong> Cadrage SI, As-Is, Rapport · <strong>SADEDDINE Y. Red :</strong> Token/Arity, BPMN Bizagi · <strong>AITYOUNES Abdelmalek :</strong> Bonita BDM, Groovy &amp; Tests Portal.</p>
+        <p><strong>AITYOUNES Abdelmalek :</strong> Cadrage SI, As-Is, Rapport · <strong>CHARANE M. Ilies :</strong> Bonita BDM, Groovy &amp; Tests Portal · <strong>SADEDDINE Y. Red :</strong> Token/Arity, BPMN Bizagi.</p>
       </div>
     </div>
   </div>
@@ -402,9 +402,9 @@ def build_pptx(pptx_path: str) -> None:
                     ("Cartographie As-Is / To-Be (Bizagi) & Workflows Bonita — Cabinet « El-Amel »", 20, False, "E2E8F0"),
                 ])
                 + txt_box(4, "Team", 600000, 3400000, 11000000, 2200000, [
-                    ("Partie 1 — CHARANE Mohamed Ilies : Contexte, Découpage SI, SIPOC/IGOE & Critique As-Is", 16, True, "6EE7B7"),
-                    ("Partie 2 — SADEDDINE Yacine Red : Token/Arity Analysis & Processus To-Be (P1, P2, P3)", 16, True, "6EE7B7"),
-                    ("Partie 3 — AITYOUNES Abdelmalek : Démo Bonita Studio/Portal & Suivi Trello", 16, True, "6EE7B7"),
+                    ("Partie 1 — AITYOUNES Abdelmalek : Contexte, Découpage SI, SIPOC/IGOE & Critique As-Is", 16, True, "6EE7B7"),
+                    ("Partie 2 — CHARANE Mohamed Ilies : Token/Arity Analysis & Processus To-Be (P1, P2, P3)", 16, True, "6EE7B7"),
+                    ("Partie 3 — SADEDDINE Yacine Red : Démo Bonita Studio/Portal & Suivi Trello", 16, True, "6EE7B7"),
                 ], fill_hex="1E293B"),
                 bg_hex="0F172A",
             ),
@@ -490,9 +490,9 @@ def build_pptx(pptx_path: str) -> None:
                 + pic_box(4, "ImgKB", "rIdImg7", 6050000, 950000, 5750000, 2450000)
                 + txt_box(5, "Team6", 6050000, 3600000, 5750000, 2700000, [
                     ("Répartition de l'équipe (Trello — Groupe 2)", 14, True, "0F52BA"),
-                    ("• CHARANE Mohamed Ilies : Cadrage SI, As-Is, Rapport.", 12, False, "1E293B"),
+                    ("• AITYOUNES Abdelmalek : Cadrage SI, As-Is, Rapport.", 12, False, "1E293B"),
+                    ("• CHARANE Mohamed Ilies : Bonita Studio/Portal & Tests.", 12, False, "1E293B"),
                     ("• SADEDDINE Yacine Red : Token/Arity, BPMN Bizagi.", 12, False, "1E293B"),
-                    ("• AITYOUNES Abdelmalek : Bonita Studio/Portal & Tests.", 12, False, "1E293B"),
                 ], fill_hex="F8FAFC"),
             ),
             [("rIdImg7", imgs[6][1])],
